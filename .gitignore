@@ -1,0 +1,18 @@
+# Node / Vite
+node_modules/
+dist/
+*.local
+
+# Python analysis
+analysis/.venv/
+analysis/data/cache/
+analysis/output/
+__pycache__/
+*.py[oc]
+*.egg-info
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

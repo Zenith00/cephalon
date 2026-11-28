@@ -1,0 +1,22 @@
+{
+  "name": "cephalon",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "D&D 2024 defensive dice math: how long builds survive against real stat blocks",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "data": "cd analysis && uv run dndmath web-data --quiet"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4"
+  }
+}

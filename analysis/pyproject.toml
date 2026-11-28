@@ -1,0 +1,26 @@
+[project]
+name = "dndmath"
+version = "0.1.0"
+description = "D&D 2024 monster math: parse 5etools bestiary data and run analyses"
+readme = "README.md"
+authors = [
+    { name = "Zenith", email = "z@zenith.dev" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.1",
+    "tabulate>=0.10.0",
+]
+
+[project.scripts]
+dndmath = "dndmath.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

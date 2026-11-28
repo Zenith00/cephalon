@@ -1,0 +1,2874 @@
+{
+	"fileType": "bestiary-sublist",
+	"siteVersion": "2.35.1",
+	"items": [
+		{
+			"h": "aarakocra%20aeromancer_xmm",
+			"c": 1
+		},
+		{
+			"h": "aarakocra%20skirmisher_xmm",
+			"c": 1
+		},
+		{
+			"h": "aberrant%20cultist_xmm",
+			"c": 1
+		},
+		{
+			"h": "aberrant%20death's%20head_rhw",
+			"c": 1
+		},
+		{
+			"h": "aberrant%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "abjurer%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "aboleth_xmm",
+			"c": 1
+		},
+		{
+			"h": "abominable%20yeti_xmm",
+			"c": 1
+		},
+		{
+			"h": "abveku_aud",
+			"c": 1
+		},
+		{
+			"h": "adult%20black%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20blue%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20brass%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20bronze%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20copper%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20deep%20dragon_fraif",
+			"c": 1
+		},
+		{
+			"h": "adult%20gold%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20green%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20red%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20silver%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "adult%20spirit%20dragon_fraif",
+			"c": 1
+		},
+		{
+			"h": "adult%20white%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "air%20elemental_xmm",
+			"c": 1
+		},
+		{
+			"h": "allosaurus_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20black%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20blue%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20brass%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20bronze%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20copper%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20deep%20dragon_fraif",
+			"c": 1
+		},
+		{
+			"h": "ancient%20gold%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20green%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20red%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20silver%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "ancient%20spirit%20dragon_fraif",
+			"c": 1
+		},
+		{
+			"h": "ancient%20white%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "animal%20lord_xmm",
+			"c": 1
+		},
+		{
+			"h": "animated%20armor_xmm",
+			"c": 1
+		},
+		{
+			"h": "animated%20broom_xmm",
+			"c": 1
+		},
+		{
+			"h": "animated%20flying%20sword_xmm",
+			"c": 1
+		},
+		{
+			"h": "animated%20object_xphb",
+			"c": 1
+		},
+		{
+			"h": "animated%20rug%20of%20smothering_xmm",
+			"c": 1
+		},
+		{
+			"h": "ankheg_xmm",
+			"c": 1
+		},
+		{
+			"h": "ankhtepot_rhw",
+			"c": 1
+		},
+		{
+			"h": "ankylosaurus_xmm",
+			"c": 1
+		},
+		{
+			"h": "ape_xmm",
+			"c": 1
+		},
+		{
+			"h": "aranea_fraif",
+			"c": 1
+		},
+		{
+			"h": "arcanaloth_xmm",
+			"c": 1
+		},
+		{
+			"h": "arch-hag_xmm",
+			"c": 1
+		},
+		{
+			"h": "archelon_xmm",
+			"c": 1
+		},
+		{
+			"h": "archmage_xmm",
+			"c": 1
+		},
+		{
+			"h": "archpriest_xmm",
+			"c": 1
+		},
+		{
+			"h": "arisen%20sarrukh_aud",
+			"c": 1
+		},
+		{
+			"h": "assassin_xmm",
+			"c": 1
+		},
+		{
+			"h": "avatar%20of%20death_xdmg",
+			"c": 1
+		},
+		{
+			"h": "awakened%20shrub_xmm",
+			"c": 1
+		},
+		{
+			"h": "awakened%20tree_xmm",
+			"c": 1
+		},
+		{
+			"h": "axe%20beak_xmm",
+			"c": 1
+		},
+		{
+			"h": "azalin%20rex_rhw",
+			"c": 1
+		},
+		{
+			"h": "azer%20pyromancer_xmm",
+			"c": 1
+		},
+		{
+			"h": "azer%20sentinel_xmm",
+			"c": 1
+		},
+		{
+			"h": "baboon_xmm",
+			"c": 1
+		},
+		{
+			"h": "badger_xmm",
+			"c": 1
+		},
+		{
+			"h": "baelnorn_au",
+			"c": 1
+		},
+		{
+			"h": "balor_xmm",
+			"c": 1
+		},
+		{
+			"h": "bandit_xmm",
+			"c": 1
+		},
+		{
+			"h": "bandit%20captain_xmm",
+			"c": 1
+		},
+		{
+			"h": "bandit%20crime%20lord_xmm",
+			"c": 1
+		},
+		{
+			"h": "bandit%20deceiver_xmm",
+			"c": 1
+		},
+		{
+			"h": "banshee_xmm",
+			"c": 1
+		},
+		{
+			"h": "barbed%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "barlgura_xmm",
+			"c": 1
+		},
+		{
+			"h": "basilisk_xmm",
+			"c": 1
+		},
+		{
+			"h": "bat_xmm",
+			"c": 1
+		},
+		{
+			"h": "battle%20familiar_au",
+			"c": 1
+		},
+		{
+			"h": "bearded%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "beast%20of%20malar_fraif",
+			"c": 1
+		},
+		{
+			"h": "beast%20of%20the%20land_xphb",
+			"c": 1
+		},
+		{
+			"h": "beast%20of%20the%20sea_xphb",
+			"c": 1
+		},
+		{
+			"h": "beast%20of%20the%20sky_xphb",
+			"c": 1
+		},
+		{
+			"h": "behir_xmm",
+			"c": 1
+		},
+		{
+			"h": "beholder_xmm",
+			"c": 1
+		},
+		{
+			"h": "beholder%20zombie_xmm",
+			"c": 1
+		},
+		{
+			"h": "berserker_xmm",
+			"c": 1
+		},
+		{
+			"h": "berserker%20commander_xmm",
+			"c": 1
+		},
+		{
+			"h": "bestial%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "black%20bear_xmm",
+			"c": 1
+		},
+		{
+			"h": "black%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "black%20pudding_xmm",
+			"c": 1
+		},
+		{
+			"h": "blink%20dog_xmm",
+			"c": 1
+		},
+		{
+			"h": "blob%20of%20annihilation_xmm",
+			"c": 1
+		},
+		{
+			"h": "blood%20hawk_xmm",
+			"c": 1
+		},
+		{
+			"h": "blue%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "blue%20slaad_xmm",
+			"c": 1
+		},
+		{
+			"h": "boar_xmm",
+			"c": 1
+		},
+		{
+			"h": "bodytaker%20plant_rhw",
+			"c": 1
+		},
+		{
+			"h": "bodytaker%20podling_rhw",
+			"c": 1
+		},
+		{
+			"h": "bone%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "bone%20naga_xmm",
+			"c": 1
+		},
+		{
+			"h": "boneless_rhw",
+			"c": 1
+		},
+		{
+			"h": "boromar%20smuggler_efa",
+			"c": 1
+		},
+		{
+			"h": "boromar%20underboss_efa",
+			"c": 1
+		},
+		{
+			"h": "brain%20in%20a%20jar_rhw",
+			"c": 1
+		},
+		{
+			"h": "brass%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "brazen%20gorgon_xmm",
+			"c": 1
+		},
+		{
+			"h": "bronze%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "brown%20bear_xmm",
+			"c": 1
+		},
+		{
+			"h": "bugbear%20stalker_xmm",
+			"c": 1
+		},
+		{
+			"h": "bugbear%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "bulette_xmm",
+			"c": 1
+		},
+		{
+			"h": "bulette%20pup_xmm",
+			"c": 1
+		},
+		{
+			"h": "bullywug%20bog%20sage_xmm",
+			"c": 1
+		},
+		{
+			"h": "bullywug%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "caldron%20magen_nf",
+			"c": 1
+		},
+		{
+			"h": "cambion_xmm",
+			"c": 1
+		},
+		{
+			"h": "camel_xmm",
+			"c": 1
+		},
+		{
+			"h": "cannith%20artificer_efa",
+			"c": 1
+		},
+		{
+			"h": "carrion%20crawler_xmm",
+			"c": 1
+		},
+		{
+			"h": "carrion%20stalker_rhw",
+			"c": 1
+		},
+		{
+			"h": "carrionette_rhw",
+			"c": 1
+		},
+		{
+			"h": "cat_xmm",
+			"c": 1
+		},
+		{
+			"h": "celestial%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "centaur%20trooper_xmm",
+			"c": 1
+		},
+		{
+			"h": "centaur%20warden_xmm",
+			"c": 1
+		},
+		{
+			"h": "chain%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "chakuna_rhw",
+			"c": 1
+		},
+		{
+			"h": "chasme_xmm",
+			"c": 1
+		},
+		{
+			"h": "chimera_xmm",
+			"c": 1
+		},
+		{
+			"h": "chuul_xmm",
+			"c": 1
+		},
+		{
+			"h": "clay%20golem_xmm",
+			"c": 1
+		},
+		{
+			"h": "cloaker_xmm",
+			"c": 1
+		},
+		{
+			"h": "cloud%20giant_xmm",
+			"c": 1
+		},
+		{
+			"h": "cockatrice_xmm",
+			"c": 1
+		},
+		{
+			"h": "cockatrice%20regent_xmm",
+			"c": 1
+		},
+		{
+			"h": "colossus_xmm",
+			"c": 1
+		},
+		{
+			"h": "commoner_xmm",
+			"c": 1
+		},
+		{
+			"h": "conjurer%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "constrictor%20snake_xmm",
+			"c": 1
+		},
+		{
+			"h": "construct%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "copper%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "corrupted%20rat_wtthc",
+			"c": 1
+		},
+		{
+			"h": "couatl_xmm",
+			"c": 1
+		},
+		{
+			"h": "crab_xmm",
+			"c": 1
+		},
+		{
+			"h": "crawling%20claw_xmm",
+			"c": 1
+		},
+		{
+			"h": "crocodile_xmm",
+			"c": 1
+		},
+		{
+			"h": "cthulhu_rhw",
+			"c": 1
+		},
+		{
+			"h": "cultist_xmm",
+			"c": 1
+		},
+		{
+			"h": "cultist%20fanatic_xmm",
+			"c": 1
+		},
+		{
+			"h": "cultist%20hierophant_xmm",
+			"c": 1
+		},
+		{
+			"h": "cultist%20of%20bane_fraif",
+			"c": 1
+		},
+		{
+			"h": "cultist%20of%20bhaal_fraif",
+			"c": 1
+		},
+		{
+			"h": "cultist%20of%20demogorgon_wtthc",
+			"c": 1
+		},
+		{
+			"h": "cultist%20of%20myrkul_fraif",
+			"c": 1
+		},
+		{
+			"h": "curate_hotb",
+			"c": 1
+		},
+		{
+			"h": "cyclops%20oracle_xmm",
+			"c": 1
+		},
+		{
+			"h": "cyclops%20sentry_xmm",
+			"c": 1
+		},
+		{
+			"h": "daask%20bruiser_efa",
+			"c": 1
+		},
+		{
+			"h": "daask%20raider_efa",
+			"c": 1
+		},
+		{
+			"h": "dao_xmm",
+			"c": 1
+		},
+		{
+			"h": "darkenbeast_au",
+			"c": 1
+		},
+		{
+			"h": "darkmantle_xmm",
+			"c": 1
+		},
+		{
+			"h": "dead%20three%20scion_fraif",
+			"c": 1
+		},
+		{
+			"h": "death%20cultist_xmm",
+			"c": 1
+		},
+		{
+			"h": "death%20dog_xmm",
+			"c": 1
+		},
+		{
+			"h": "death%20knight_xmm",
+			"c": 1
+		},
+		{
+			"h": "death%20knight%20aspirant_xmm",
+			"c": 1
+		},
+		{
+			"h": "death%20slaad_xmm",
+			"c": 1
+		},
+		{
+			"h": "death%20tyrant_xmm",
+			"c": 1
+		},
+		{
+			"h": "death's%20head_rhw",
+			"c": 1
+		},
+		{
+			"h": "death's%20head%20tree_rhw",
+			"c": 1
+		},
+		{
+			"h": "deep%20dragon%20wyrmling_fraif",
+			"c": 1
+		},
+		{
+			"h": "deer_xmm",
+			"c": 1
+		},
+		{
+			"h": "demilich_xmm",
+			"c": 1
+		},
+		{
+			"h": "demobat_wtthc",
+			"c": 1
+		},
+		{
+			"h": "demodog_wtthc",
+			"c": 1
+		},
+		{
+			"h": "demodragon_wtthc",
+			"c": 1
+		},
+		{
+			"h": "demogorgon%20spawn_wtthc",
+			"c": 1
+		},
+		{
+			"h": "deva_xmm",
+			"c": 1
+		},
+		{
+			"h": "dinosaur%20spirit_au",
+			"c": 1
+		},
+		{
+			"h": "dire%20wolf_xmm",
+			"c": 1
+		},
+		{
+			"h": "dire%20worg_xmm",
+			"c": 1
+		},
+		{
+			"h": "displacer%20beast_xmm",
+			"c": 1
+		},
+		{
+			"h": "diviner%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "djinni_xmm",
+			"c": 1
+		},
+		{
+			"h": "domestic%20wonder_fraif",
+			"c": 1
+		},
+		{
+			"h": "doppelganger_xmm",
+			"c": 1
+		},
+		{
+			"h": "dracolich_xmm",
+			"c": 1
+		},
+		{
+			"h": "draconic%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "draft%20horse_xmm",
+			"c": 1
+		},
+		{
+			"h": "dragon%20turtle_xmm",
+			"c": 1
+		},
+		{
+			"h": "dreaming%20dark%20infiltrator_efa",
+			"c": 1
+		},
+		{
+			"h": "dreaming%20dark%20mindkiller_efa",
+			"c": 1
+		},
+		{
+			"h": "dretch_xmm",
+			"c": 1
+		},
+		{
+			"h": "drider_xmm",
+			"c": 1
+		},
+		{
+			"h": "drow%20elite%20warrior%20of%20lolth_fraif",
+			"c": 1
+		},
+		{
+			"h": "drow%20mage%20of%20lolth_fraif",
+			"c": 1
+		},
+		{
+			"h": "drow%20of%20lolth_fraif",
+			"c": 1
+		},
+		{
+			"h": "drow%20priestess%20of%20lolth_fraif",
+			"c": 1
+		},
+		{
+			"h": "druid_xmm",
+			"c": 1
+		},
+		{
+			"h": "dryad_xmm",
+			"c": 1
+		},
+		{
+			"h": "dullahan_rhw",
+			"c": 1
+		},
+		{
+			"h": "dust%20mephit_xmm",
+			"c": 1
+		},
+		{
+			"h": "eagle_xmm",
+			"c": 1
+		},
+		{
+			"h": "earth%20elemental_xmm",
+			"c": 1
+		},
+		{
+			"h": "ebonbane_rhw",
+			"c": 1
+		},
+		{
+			"h": "efreeti_xmm",
+			"c": 1
+		},
+		{
+			"h": "elder%20thing_rhw",
+			"c": 1
+		},
+		{
+			"h": "eldritch%20eddy_nf",
+			"c": 1
+		},
+		{
+			"h": "elemental%20cataclysm_xmm",
+			"c": 1
+		},
+		{
+			"h": "elemental%20cultist_xmm",
+			"c": 1
+		},
+		{
+			"h": "elemental%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "elephant_xmm",
+			"c": 1
+		},
+		{
+			"h": "elk_xmm",
+			"c": 1
+		},
+		{
+			"h": "emerald%20claw%20commander_efa",
+			"c": 1
+		},
+		{
+			"h": "emerald%20claw%20knight_efa",
+			"c": 1
+		},
+		{
+			"h": "empyrean_xmm",
+			"c": 1
+		},
+		{
+			"h": "empyrean%20iota_xmm",
+			"c": 1
+		},
+		{
+			"h": "enchanter%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "erinyes_xmm",
+			"c": 1
+		},
+		{
+			"h": "ettercap_xmm",
+			"c": 1
+		},
+		{
+			"h": "ettin_xmm",
+			"c": 1
+		},
+		{
+			"h": "evoker%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "ez%20d'avenir_rhw",
+			"c": 1
+		},
+		{
+			"h": "faerie%20dragon%20adult_xmm",
+			"c": 1
+		},
+		{
+			"h": "faerie%20dragon%20youth_xmm",
+			"c": 1
+		},
+		{
+			"h": "fey%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "fiend%20cultist_xmm",
+			"c": 1
+		},
+		{
+			"h": "fiendish%20icon_abh",
+			"c": 1
+		},
+		{
+			"h": "fiendish%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "fire%20elemental_xmm",
+			"c": 1
+		},
+		{
+			"h": "fire%20giant_xmm",
+			"c": 1
+		},
+		{
+			"h": "flameskull_xmm",
+			"c": 1
+		},
+		{
+			"h": "flaming%20skeleton_xmm",
+			"c": 1
+		},
+		{
+			"h": "flesh%20golem_xmm",
+			"c": 1
+		},
+		{
+			"h": "flumph_xmm",
+			"c": 1
+		},
+		{
+			"h": "flying%20snake_xmm",
+			"c": 1
+		},
+		{
+			"h": "flying%20wonder_fraif",
+			"c": 1
+		},
+		{
+			"h": "fomorian_xmm",
+			"c": 1
+		},
+		{
+			"h": "frog_xmm",
+			"c": 1
+		},
+		{
+			"h": "frost%20giant_xmm",
+			"c": 1
+		},
+		{
+			"h": "galeb%20duhr_xmm",
+			"c": 1
+		},
+		{
+			"h": "gallows%20speaker_rhw",
+			"c": 1
+		},
+		{
+			"h": "gargoyle_xmm",
+			"c": 1
+		},
+		{
+			"h": "gas%20spore%20fungus_xmm",
+			"c": 1
+		},
+		{
+			"h": "gelatinous%20cube_xmm",
+			"c": 1
+		},
+		{
+			"h": "gennifer%20weathermay-foxgrove_rhw",
+			"c": 1
+		},
+		{
+			"h": "ghallanda%20troubleshooter_efa",
+			"c": 1
+		},
+		{
+			"h": "ghast_xmm",
+			"c": 1
+		},
+		{
+			"h": "ghast%20gravecaller_xmm",
+			"c": 1
+		},
+		{
+			"h": "ghost_xmm",
+			"c": 1
+		},
+		{
+			"h": "ghoul_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20ape_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20axe%20beak_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20badger_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20bat_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20boar_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20centipede_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20constrictor%20snake_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20corrupted%20rat_wtthc",
+			"c": 1
+		},
+		{
+			"h": "giant%20crab_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20crocodile_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20eagle_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20elk_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20fire%20beetle_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20fly_xdmg",
+			"c": 1
+		},
+		{
+			"h": "giant%20frog_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20goat_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20hyena_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20insect_xphb",
+			"c": 1
+		},
+		{
+			"h": "giant%20lizard_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20octopus_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20owl_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20rat_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20scorpion_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20seahorse_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20shark_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20spider_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20squid_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20toad_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20venomous%20snake_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20vulture_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20wasp_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20weasel_xmm",
+			"c": 1
+		},
+		{
+			"h": "giant%20wolf%20spider_xmm",
+			"c": 1
+		},
+		{
+			"h": "gibbering%20mouther_xmm",
+			"c": 1
+		},
+		{
+			"h": "githyanki%20dracomancer_xmm",
+			"c": 1
+		},
+		{
+			"h": "githyanki%20knight_xmm",
+			"c": 1
+		},
+		{
+			"h": "githyanki%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "githzerai%20monk_xmm",
+			"c": 1
+		},
+		{
+			"h": "githzerai%20psion_xmm",
+			"c": 1
+		},
+		{
+			"h": "githzerai%20zerth_xmm",
+			"c": 1
+		},
+		{
+			"h": "glabrezu_xmm",
+			"c": 1
+		},
+		{
+			"h": "gladiator_xmm",
+			"c": 1
+		},
+		{
+			"h": "gnoll%20demoniac_xmm",
+			"c": 1
+		},
+		{
+			"h": "gnoll%20fang%20of%20yeenoghu_xmm",
+			"c": 1
+		},
+		{
+			"h": "gnoll%20pack%20lord_xmm",
+			"c": 1
+		},
+		{
+			"h": "gnoll%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "goat_xmm",
+			"c": 1
+		},
+		{
+			"h": "goblin%20boss_xmm",
+			"c": 1
+		},
+		{
+			"h": "goblin%20hexer_xmm",
+			"c": 1
+		},
+		{
+			"h": "goblin%20minion_xmm",
+			"c": 1
+		},
+		{
+			"h": "goblin%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "gold%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "gorgon_xmm",
+			"c": 1
+		},
+		{
+			"h": "goristro_xmm",
+			"c": 1
+		},
+		{
+			"h": "graveyard%20revenant_xmm",
+			"c": 1
+		},
+		{
+			"h": "gray%20ooze_xmm",
+			"c": 1
+		},
+		{
+			"h": "gray%20ooze%20glob_hotb",
+			"c": 1
+		},
+		{
+			"h": "gray%20slaad_xmm",
+			"c": 1
+		},
+		{
+			"h": "greater%20star%20spawn%20emissary_rhw",
+			"c": 1
+		},
+		{
+			"h": "green%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "green%20hag_xmm",
+			"c": 1
+		},
+		{
+			"h": "green%20slaad_xmm",
+			"c": 1
+		},
+		{
+			"h": "grell_xmm",
+			"c": 1
+		},
+		{
+			"h": "gremishka_rhw",
+			"c": 1
+		},
+		{
+			"h": "grick_xmm",
+			"c": 1
+		},
+		{
+			"h": "grick%20ancient_xmm",
+			"c": 1
+		},
+		{
+			"h": "griffon_xmm",
+			"c": 1
+		},
+		{
+			"h": "grimlock_xmm",
+			"c": 1
+		},
+		{
+			"h": "groundling%20grunt_au",
+			"c": 1
+		},
+		{
+			"h": "groundling%20slayer_au",
+			"c": 1
+		},
+		{
+			"h": "groundling%20stalker_au",
+			"c": 1
+		},
+		{
+			"h": "guard_xmm",
+			"c": 1
+		},
+		{
+			"h": "guard%20captain_xmm",
+			"c": 1
+		},
+		{
+			"h": "guardian%20naga_xmm",
+			"c": 1
+		},
+		{
+			"h": "gug_rhw",
+			"c": 1
+		},
+		{
+			"h": "gulthias%20blight_xmm",
+			"c": 1
+		},
+		{
+			"h": "half-dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "harkon%20lukas_rhw",
+			"c": 1
+		},
+		{
+			"h": "harpy_xmm",
+			"c": 1
+		},
+		{
+			"h": "harvester%20devil_abh",
+			"c": 1
+		},
+		{
+			"h": "haunting%20revenant_xmm",
+			"c": 1
+		},
+		{
+			"h": "hawk_xmm",
+			"c": 1
+		},
+		{
+			"h": "hazlik_rhw",
+			"c": 1
+		},
+		{
+			"h": "hell%20hound_xmm",
+			"c": 1
+		},
+		{
+			"h": "helmed%20horror_xmm",
+			"c": 1
+		},
+		{
+			"h": "hezrou_xmm",
+			"c": 1
+		},
+		{
+			"h": "hill%20giant_xmm",
+			"c": 1
+		},
+		{
+			"h": "hippogriff_xmm",
+			"c": 1
+		},
+		{
+			"h": "hippopotamus_xmm",
+			"c": 1
+		},
+		{
+			"h": "hobgoblin%20captain_xmm",
+			"c": 1
+		},
+		{
+			"h": "hobgoblin%20warlord_xmm",
+			"c": 1
+		},
+		{
+			"h": "hobgoblin%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "homunculus_xmm",
+			"c": 1
+		},
+		{
+			"h": "homunculus%20servant_efa",
+			"c": 1
+		},
+		{
+			"h": "hook%20horror_xmm",
+			"c": 1
+		},
+		{
+			"h": "horned%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "hunter%20shark_xmm",
+			"c": 1
+		},
+		{
+			"h": "hydra_xmm",
+			"c": 1
+		},
+		{
+			"h": "hyena_xmm",
+			"c": 1
+		},
+		{
+			"h": "ice%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "ice%20mephit_xmm",
+			"c": 1
+		},
+		{
+			"h": "illusionist%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "imp_xmm",
+			"c": 1
+		},
+		{
+			"h": "imp%20trickster_wtthc",
+			"c": 1
+		},
+		{
+			"h": "incarnation%20of%20transience_lfl",
+			"c": 1
+		},
+		{
+			"h": "incarnation%20of%20vibrance_lfl",
+			"c": 1
+		},
+		{
+			"h": "incubus_xmm",
+			"c": 1
+		},
+		{
+			"h": "inquisitor%20of%20the%20mind%20fire_rhw",
+			"c": 1
+		},
+		{
+			"h": "inquisitor%20of%20the%20sword_rhw",
+			"c": 1
+		},
+		{
+			"h": "inquisitor%20of%20the%20tome_rhw",
+			"c": 1
+		},
+		{
+			"h": "intellect%20devourer_xmm",
+			"c": 1
+		},
+		{
+			"h": "invisible%20stalker_xmm",
+			"c": 1
+		},
+		{
+			"h": "iron%20golem_xmm",
+			"c": 1
+		},
+		{
+			"h": "ivan%20dilisnya_rhw",
+			"c": 1
+		},
+		{
+			"h": "ivana%20boritsi_rhw",
+			"c": 1
+		},
+		{
+			"h": "jackal_xmm",
+			"c": 1
+		},
+		{
+			"h": "jackalwere_xmm",
+			"c": 1
+		},
+		{
+			"h": "jiangshi_rhw",
+			"c": 1
+		},
+		{
+			"h": "jorasco%20medic_efa",
+			"c": 1
+		},
+		{
+			"h": "juvenile%20shadow%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "kenku_xmm",
+			"c": 1
+		},
+		{
+			"h": "killer%20whale_xmm",
+			"c": 1
+		},
+		{
+			"h": "knight_xmm",
+			"c": 1
+		},
+		{
+			"h": "kobold%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "kraken_xmm",
+			"c": 1
+		},
+		{
+			"h": "kundarak%20warden_efa",
+			"c": 1
+		},
+		{
+			"h": "kuo-toa_xmm",
+			"c": 1
+		},
+		{
+			"h": "kuo-toa%20archpriest_xmm",
+			"c": 1
+		},
+		{
+			"h": "kuo-toa%20marauder_hotb",
+			"c": 1
+		},
+		{
+			"h": "kuo-toa%20monitor_xmm",
+			"c": 1
+		},
+		{
+			"h": "kuo-toa%20whip_xmm",
+			"c": 1
+		},
+		{
+			"h": "lacedon%20ghoul_xmm",
+			"c": 1
+		},
+		{
+			"h": "lamia_xmm",
+			"c": 1
+		},
+		{
+			"h": "larva_xmm",
+			"c": 1
+		},
+		{
+			"h": "laurie%20weathermay-foxgrove_rhw",
+			"c": 1
+		},
+		{
+			"h": "lemure_xmm",
+			"c": 1
+		},
+		{
+			"h": "lesser%20star%20spawn%20emissary_rhw",
+			"c": 1
+		},
+		{
+			"h": "lich_xmm",
+			"c": 1
+		},
+		{
+			"h": "lion_xmm",
+			"c": 1
+		},
+		{
+			"h": "living%20cone%20of%20cold_au",
+			"c": 1
+		},
+		{
+			"h": "living%20thunderwave_au",
+			"c": 1
+		},
+		{
+			"h": "living%20vitriolic%20sphere_au",
+			"c": 1
+		},
+		{
+			"h": "lizard_xmm",
+			"c": 1
+		},
+		{
+			"h": "lizardfolk%20geomancer_xmm",
+			"c": 1
+		},
+		{
+			"h": "lizardfolk%20sovereign_xmm",
+			"c": 1
+		},
+		{
+			"h": "lizardfolk%20warden_hotb",
+			"c": 1
+		},
+		{
+			"h": "lord%20soth%20of%20sithicus_rhw",
+			"c": 1
+		},
+		{
+			"h": "lorwyn%20giant_lfl",
+			"c": 1
+		},
+		{
+			"h": "loup%20garou_rhw",
+			"c": 1
+		},
+		{
+			"h": "lyrandar%20scion_efa",
+			"c": 1
+		},
+		{
+			"h": "madam%20eva_rhw",
+			"c": 1
+		},
+		{
+			"h": "mage_xmm",
+			"c": 1
+		},
+		{
+			"h": "mage%20apprentice_xmm",
+			"c": 1
+		},
+		{
+			"h": "magma%20mephit_xmm",
+			"c": 1
+		},
+		{
+			"h": "magmin_xmm",
+			"c": 1
+		},
+		{
+			"h": "mammoth_xmm",
+			"c": 1
+		},
+		{
+			"h": "manes_xmm",
+			"c": 1
+		},
+		{
+			"h": "manes%20vaporspawn_xmm",
+			"c": 1
+		},
+		{
+			"h": "manticore_xmm",
+			"c": 1
+		},
+		{
+			"h": "marid_xmm",
+			"c": 1
+		},
+		{
+			"h": "marilith_xmm",
+			"c": 1
+		},
+		{
+			"h": "mastiff_xmm",
+			"c": 1
+		},
+		{
+			"h": "medani%20inquisitive_efa",
+			"c": 1
+		},
+		{
+			"h": "medusa_xmm",
+			"c": 1
+		},
+		{
+			"h": "merfolk%20skirmisher_xmm",
+			"c": 1
+		},
+		{
+			"h": "merfolk%20wavebender_xmm",
+			"c": 1
+		},
+		{
+			"h": "merrow_xmm",
+			"c": 1
+		},
+		{
+			"h": "merrow%20doublespeaker_lfl",
+			"c": 1
+		},
+		{
+			"h": "merrow%20haranguer_lfl",
+			"c": 1
+		},
+		{
+			"h": "mezzoloth_xmm",
+			"c": 1
+		},
+		{
+			"h": "mi-go_rhw",
+			"c": 1
+		},
+		{
+			"h": "mimic_xmm",
+			"c": 1
+		},
+		{
+			"h": "mind%20flayer_xmm",
+			"c": 1
+		},
+		{
+			"h": "mind%20flayer%20arcanist_xmm",
+			"c": 1
+		},
+		{
+			"h": "minotaur%20of%20baphomet_xmm",
+			"c": 1
+		},
+		{
+			"h": "minotaur%20skeleton_xmm",
+			"c": 1
+		},
+		{
+			"h": "mist%20horror_rhw",
+			"c": 1
+		},
+		{
+			"h": "mist%20wanderer_rhw",
+			"c": 1
+		},
+		{
+			"h": "modron%20duodrone_xmm",
+			"c": 1
+		},
+		{
+			"h": "modron%20monodrone_xmm",
+			"c": 1
+		},
+		{
+			"h": "modron%20pentadrone_xmm",
+			"c": 1
+		},
+		{
+			"h": "modron%20quadrone_xmm",
+			"c": 1
+		},
+		{
+			"h": "modron%20tridrone_xmm",
+			"c": 1
+		},
+		{
+			"h": "mordenheim's%20monster_rhw",
+			"c": 1
+		},
+		{
+			"h": "mother%20lorinda_rhw",
+			"c": 1
+		},
+		{
+			"h": "mud%20mephit_xmm",
+			"c": 1
+		},
+		{
+			"h": "mule_xmm",
+			"c": 1
+		},
+		{
+			"h": "mummy_xmm",
+			"c": 1
+		},
+		{
+			"h": "mummy%20lord_xmm",
+			"c": 1
+		},
+		{
+			"h": "myconid%20adult_xmm",
+			"c": 1
+		},
+		{
+			"h": "myconid%20sovereign_xmm",
+			"c": 1
+		},
+		{
+			"h": "myconid%20spore%20servant_xmm",
+			"c": 1
+		},
+		{
+			"h": "myconid%20sprout_xmm",
+			"c": 1
+		},
+		{
+			"h": "nalfeshnee_xmm",
+			"c": 1
+		},
+		{
+			"h": "necrichor_rhw",
+			"c": 1
+		},
+		{
+			"h": "necromancer%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "needle%20blight_xmm",
+			"c": 1
+		},
+		{
+			"h": "night%20hag_xmm",
+			"c": 1
+		},
+		{
+			"h": "nightgaunt_rhw",
+			"c": 1
+		},
+		{
+			"h": "nightmare_xmm",
+			"c": 1
+		},
+		{
+			"h": "nimblewright%20guard_fraif",
+			"c": 1
+		},
+		{
+			"h": "nimblewright%20hulk_fraif",
+			"c": 1
+		},
+		{
+			"h": "nimblewright%20steed_fraif",
+			"c": 1
+		},
+		{
+			"h": "noble_xmm",
+			"c": 1
+		},
+		{
+			"h": "noble%20prodigy_xmm",
+			"c": 1
+		},
+		{
+			"h": "noggle%20ransacker_lfl",
+			"c": 1
+		},
+		{
+			"h": "noggle%20wild%20mage_lfl",
+			"c": 1
+		},
+		{
+			"h": "nothic_xmm",
+			"c": 1
+		},
+		{
+			"h": "nycaloth_xmm",
+			"c": 1
+		},
+		{
+			"h": "ochre%20jelly_xmm",
+			"c": 1
+		},
+		{
+			"h": "octopus_xmm",
+			"c": 1
+		},
+		{
+			"h": "ogre_xmm",
+			"c": 1
+		},
+		{
+			"h": "ogre%20zombie_xmm",
+			"c": 1
+		},
+		{
+			"h": "ogrillon%20ogre_xmm",
+			"c": 1
+		},
+		{
+			"h": "oni_xmm",
+			"c": 1
+		},
+		{
+			"h": "orien%20enforcer_efa",
+			"c": 1
+		},
+		{
+			"h": "otherworldly%20steed_xphb",
+			"c": 1
+		},
+		{
+			"h": "otyugh_xmm",
+			"c": 1
+		},
+		{
+			"h": "owl_xmm",
+			"c": 1
+		},
+		{
+			"h": "owlbear_xmm",
+			"c": 1
+		},
+		{
+			"h": "panther_xmm",
+			"c": 1
+		},
+		{
+			"h": "pegasus_xmm",
+			"c": 1
+		},
+		{
+			"h": "performer_xmm",
+			"c": 1
+		},
+		{
+			"h": "performer%20legend_xmm",
+			"c": 1
+		},
+		{
+			"h": "performer%20maestro_xmm",
+			"c": 1
+		},
+		{
+			"h": "peryton_xmm",
+			"c": 1
+		},
+		{
+			"h": "petrifying%20death's%20head_rhw",
+			"c": 1
+		},
+		{
+			"h": "phaerimm%20agent_fraif",
+			"c": 1
+		},
+		{
+			"h": "phaerimm%20elder_nf",
+			"c": 1
+		},
+		{
+			"h": "phaerimm%20hatchling_fraif",
+			"c": 1
+		},
+		{
+			"h": "phaerimm%20scout_nf",
+			"c": 1
+		},
+		{
+			"h": "phase%20spider_xmm",
+			"c": 1
+		},
+		{
+			"h": "piercer_xmm",
+			"c": 1
+		},
+		{
+			"h": "piranha_xmm",
+			"c": 1
+		},
+		{
+			"h": "pirate_xmm",
+			"c": 1
+		},
+		{
+			"h": "pirate%20admiral_xmm",
+			"c": 1
+		},
+		{
+			"h": "pirate%20captain_xmm",
+			"c": 1
+		},
+		{
+			"h": "pit%20fiend_xmm",
+			"c": 1
+		},
+		{
+			"h": "pixie_xmm",
+			"c": 1
+		},
+		{
+			"h": "pixie%20wonderbringer_xmm",
+			"c": 1
+		},
+		{
+			"h": "planetar_xmm",
+			"c": 1
+		},
+		{
+			"h": "plant%20spirit_au",
+			"c": 1
+		},
+		{
+			"h": "plesiosaurus_xmm",
+			"c": 1
+		},
+		{
+			"h": "polar%20bear_xmm",
+			"c": 1
+		},
+		{
+			"h": "polar%20serpent_fraif",
+			"c": 1
+		},
+		{
+			"h": "poltergeist_xmm",
+			"c": 1
+		},
+		{
+			"h": "pony_xmm",
+			"c": 1
+		},
+		{
+			"h": "priest_xmm",
+			"c": 1
+		},
+		{
+			"h": "priest%20acolyte_xmm",
+			"c": 1
+		},
+		{
+			"h": "priest%20of%20osybus_rhw",
+			"c": 1
+		},
+		{
+			"h": "primeval%20owlbear_xmm",
+			"c": 1
+		},
+		{
+			"h": "pseudodragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "psychic%20gray%20ooze_xmm",
+			"c": 1
+		},
+		{
+			"h": "pteranodon_xmm",
+			"c": 1
+		},
+		{
+			"h": "purple%20worm_xmm",
+			"c": 1
+		},
+		{
+			"h": "quaggoth_xmm",
+			"c": 1
+		},
+		{
+			"h": "quaggoth%20thonot_xmm",
+			"c": 1
+		},
+		{
+			"h": "quasit_xmm",
+			"c": 1
+		},
+		{
+			"h": "questing%20knight_xmm",
+			"c": 1
+		},
+		{
+			"h": "rakshasa_xmm",
+			"c": 1
+		},
+		{
+			"h": "ramya%20vasavadan_rhw",
+			"c": 1
+		},
+		{
+			"h": "rat_xmm",
+			"c": 1
+		},
+		{
+			"h": "raven_xmm",
+			"c": 1
+		},
+		{
+			"h": "reanimated%20companion_rhw",
+			"c": 1
+		},
+		{
+			"h": "red%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "red%20slaad_xmm",
+			"c": 1
+		},
+		{
+			"h": "reef%20shark_xmm",
+			"c": 1
+		},
+		{
+			"h": "relentless%20juggernaut_rhw",
+			"c": 1
+		},
+		{
+			"h": "relentless%20nightmare_rhw",
+			"c": 1
+		},
+		{
+			"h": "relentless%20slasher_rhw",
+			"c": 1
+		},
+		{
+			"h": "remorhaz_xmm",
+			"c": 1
+		},
+		{
+			"h": "rendelith_aud",
+			"c": 1
+		},
+		{
+			"h": "revenant_xmm",
+			"c": 1
+		},
+		{
+			"h": "rhinoceros_xmm",
+			"c": 1
+		},
+		{
+			"h": "riding%20horse_xmm",
+			"c": 1
+		},
+		{
+			"h": "roc_xmm",
+			"c": 1
+		},
+		{
+			"h": "roper_xmm",
+			"c": 1
+		},
+		{
+			"h": "rudolph%20van%20richten_rhw",
+			"c": 1
+		},
+		{
+			"h": "rust%20monster_xmm",
+			"c": 1
+		},
+		{
+			"h": "rusted%20behemoth_fraif",
+			"c": 1
+		},
+		{
+			"h": "rusted%20berserker_fraif",
+			"c": 1
+		},
+		{
+			"h": "rusted%20wyrm_fraif",
+			"c": 1
+		},
+		{
+			"h": "saber-toothed%20tiger_xmm",
+			"c": 1
+		},
+		{
+			"h": "sahuagin%20baron_xmm",
+			"c": 1
+		},
+		{
+			"h": "sahuagin%20priest_xmm",
+			"c": 1
+		},
+		{
+			"h": "sahuagin%20warrior_xmm",
+			"c": 1
+		},
+		{
+			"h": "saidra%20d'honaire_rhw",
+			"c": 1
+		},
+		{
+			"h": "salamander_xmm",
+			"c": 1
+		},
+		{
+			"h": "salamander%20fire%20snake_xmm",
+			"c": 1
+		},
+		{
+			"h": "salamander%20inferno%20master_xmm",
+			"c": 1
+		},
+		{
+			"h": "sarrukh%20tyrant_aud",
+			"c": 1
+		},
+		{
+			"h": "satyr_xmm",
+			"c": 1
+		},
+		{
+			"h": "satyr%20revelmaster_xmm",
+			"c": 1
+		},
+		{
+			"h": "scarecrow_xmm",
+			"c": 1
+		},
+		{
+			"h": "scorpion_xmm",
+			"c": 1
+		},
+		{
+			"h": "scout_xmm",
+			"c": 1
+		},
+		{
+			"h": "scout%20captain_xmm",
+			"c": 1
+		},
+		{
+			"h": "sea%20hag_xmm",
+			"c": 1
+		},
+		{
+			"h": "seahorse_xmm",
+			"c": 1
+		},
+		{
+			"h": "sentinel%20marshal_efa",
+			"c": 1
+		},
+		{
+			"h": "shadow_xmm",
+			"c": 1
+		},
+		{
+			"h": "shadow%20demon_xmm",
+			"c": 1
+		},
+		{
+			"h": "shadow%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "shadow-marked%20agent_efa",
+			"c": 1
+		},
+		{
+			"h": "shadowmoor%20giant_lfl",
+			"c": 1
+		},
+		{
+			"h": "shambling%20mound_xmm",
+			"c": 1
+		},
+		{
+			"h": "shield%20guardian_xmm",
+			"c": 1
+		},
+		{
+			"h": "shoggoth_rhw",
+			"c": 1
+		},
+		{
+			"h": "shrieker%20fungus_xmm",
+			"c": 1
+		},
+		{
+			"h": "silver%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "sivis%20scribe_efa",
+			"c": 1
+		},
+		{
+			"h": "skeleton_xmm",
+			"c": 1
+		},
+		{
+			"h": "slaad%20tadpole_xmm",
+			"c": 1
+		},
+		{
+			"h": "smoke%20mephit_xmm",
+			"c": 1
+		},
+		{
+			"h": "solar_xmm",
+			"c": 1
+		},
+		{
+			"h": "speaker%20devil_abh",
+			"c": 1
+		},
+		{
+			"h": "spectator_xmm",
+			"c": 1
+		},
+		{
+			"h": "specter_xmm",
+			"c": 1
+		},
+		{
+			"h": "spellguard_au",
+			"c": 1
+		},
+		{
+			"h": "sphinx%20of%20lore_xmm",
+			"c": 1
+		},
+		{
+			"h": "sphinx%20of%20secrets_xmm",
+			"c": 1
+		},
+		{
+			"h": "sphinx%20of%20valor_xmm",
+			"c": 1
+		},
+		{
+			"h": "sphinx%20of%20wonder_xmm",
+			"c": 1
+		},
+		{
+			"h": "spider_xmm",
+			"c": 1
+		},
+		{
+			"h": "spined%20devil_xmm",
+			"c": 1
+		},
+		{
+			"h": "spirit%20dragon%20wyrmling_fraif",
+			"c": 1
+		},
+		{
+			"h": "spirit%20naga_xmm",
+			"c": 1
+		},
+		{
+			"h": "spore%20of%20moander_fraif",
+			"c": 1
+		},
+		{
+			"h": "sprite_xmm",
+			"c": 1
+		},
+		{
+			"h": "sprite%20skirmisher_hotb",
+			"c": 1
+		},
+		{
+			"h": "spy_xmm",
+			"c": 1
+		},
+		{
+			"h": "spy%20master_xmm",
+			"c": 1
+		},
+		{
+			"h": "steam%20mephit_xmm",
+			"c": 1
+		},
+		{
+			"h": "steel%20defender_efa",
+			"c": 1
+		},
+		{
+			"h": "stirge_xmm",
+			"c": 1
+		},
+		{
+			"h": "stone%20giant_xmm",
+			"c": 1
+		},
+		{
+			"h": "stone%20golem_xmm",
+			"c": 1
+		},
+		{
+			"h": "storm%20giant_xmm",
+			"c": 1
+		},
+		{
+			"h": "strahd%20skeleton_rhw",
+			"c": 1
+		},
+		{
+			"h": "strahd%20von%20zarovich_rhw",
+			"c": 1
+		},
+		{
+			"h": "strigoi_rhw",
+			"c": 1
+		},
+		{
+			"h": "succubus_xmm",
+			"c": 1
+		},
+		{
+			"h": "swanmay_fraif",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20bats_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20corrupted%20rats_wtthc",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20crawling%20claws_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20dretches_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20gremishkas_rhw",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20infesting%20insects_rhw",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20insects_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20larvae_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20lemures_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20piranhas_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20rats_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20ravenous%20insects_rhw",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20ravens_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20stirges_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20venomous%20snakes_xmm",
+			"c": 1
+		},
+		{
+			"h": "swarm%20of%20zombie%20limbs_rhw",
+			"c": 1
+		},
+		{
+			"h": "taisus_au",
+			"c": 1
+		},
+		{
+			"h": "tarkanan%20marauder_efa",
+			"c": 1
+		},
+		{
+			"h": "tarkanan%20ruffian_efa",
+			"c": 1
+		},
+		{
+			"h": "tarrasque_xmm",
+			"c": 1
+		},
+		{
+			"h": "terran%20magen_nf",
+			"c": 1
+		},
+		{
+			"h": "tharashk%20hunter_efa",
+			"c": 1
+		},
+		{
+			"h": "thri-kreen%20marauder_xmm",
+			"c": 1
+		},
+		{
+			"h": "thri-kreen%20psion_xmm",
+			"c": 1
+		},
+		{
+			"h": "tiger_xmm",
+			"c": 1
+		},
+		{
+			"h": "tough_xmm",
+			"c": 1
+		},
+		{
+			"h": "tough%20boss_xmm",
+			"c": 1
+		},
+		{
+			"h": "transmuter%20archmage_au",
+			"c": 1
+		},
+		{
+			"h": "treant_xmm",
+			"c": 1
+		},
+		{
+			"h": "tree%20blight_xmm",
+			"c": 1
+		},
+		{
+			"h": "triceratops_xmm",
+			"c": 1
+		},
+		{
+			"h": "troglodyte_xmm",
+			"c": 1
+		},
+		{
+			"h": "troll_xmm",
+			"c": 1
+		},
+		{
+			"h": "troll%20limb_xmm",
+			"c": 1
+		},
+		{
+			"h": "twig%20blight_xmm",
+			"c": 1
+		},
+		{
+			"h": "tyrannosaurus%20rex_xmm",
+			"c": 1
+		},
+		{
+			"h": "ultroloth_xmm",
+			"c": 1
+		},
+		{
+			"h": "umber%20hulk_xmm",
+			"c": 1
+		},
+		{
+			"h": "umbragen%20shadow%20walker_efa",
+			"c": 1
+		},
+		{
+			"h": "undead%20spirit_xphb",
+			"c": 1
+		},
+		{
+			"h": "unicorn_xmm",
+			"c": 1
+		},
+		{
+			"h": "unspeakable%20horror_rhw",
+			"c": 1
+		},
+		{
+			"h": "vadalis%20heir_efa",
+			"c": 1
+		},
+		{
+			"h": "vampire_xmm",
+			"c": 1
+		},
+		{
+			"h": "vampire%20familiar_xmm",
+			"c": 1
+		},
+		{
+			"h": "vampire%20infernalist_abh",
+			"c": 1
+		},
+		{
+			"h": "vampire%20mind%20flayer_rhw",
+			"c": 1
+		},
+		{
+			"h": "vampire%20nightbringer_xmm",
+			"c": 1
+		},
+		{
+			"h": "vampire%20nosferatu_rhw",
+			"c": 1
+		},
+		{
+			"h": "vampire%20spawn_xmm",
+			"c": 1
+		},
+		{
+			"h": "vampire%20umbral%20lord_xmm",
+			"c": 1
+		},
+		{
+			"h": "vampire%20warden_abh",
+			"c": 1
+		},
+		{
+			"h": "venger_au",
+			"c": 1
+		},
+		{
+			"h": "venomous%20snake_xmm",
+			"c": 1
+		},
+		{
+			"h": "vestige%20companion_au",
+			"c": 1
+		},
+		{
+			"h": "viktra%20mordenheim_rhw",
+			"c": 1
+		},
+		{
+			"h": "vine%20blight_xmm",
+			"c": 1
+		},
+		{
+			"h": "vine%20blight%20tangler_wtthc",
+			"c": 1
+		},
+		{
+			"h": "violet%20fungus_xmm",
+			"c": 1
+		},
+		{
+			"h": "violet%20fungus%20necrohulk_xmm",
+			"c": 1
+		},
+		{
+			"h": "virvos%20magen_nf",
+			"c": 1
+		},
+		{
+			"h": "vladeska%20drakov_rhw",
+			"c": 1
+		},
+		{
+			"h": "vrock_xmm",
+			"c": 1
+		},
+		{
+			"h": "vulkoori%20stingblade_efa",
+			"c": 1
+		},
+		{
+			"h": "vulkoori%20venom%20priest_efa",
+			"c": 1
+		},
+		{
+			"h": "vulture_xmm",
+			"c": 1
+		},
+		{
+			"h": "warhorse_xmm",
+			"c": 1
+		},
+		{
+			"h": "warhorse%20skeleton_xmm",
+			"c": 1
+		},
+		{
+			"h": "warrior%20commander_xmm",
+			"c": 1
+		},
+		{
+			"h": "warrior%20infantry_xmm",
+			"c": 1
+		},
+		{
+			"h": "warrior%20veteran_xmm",
+			"c": 1
+		},
+		{
+			"h": "water%20elemental_xmm",
+			"c": 1
+		},
+		{
+			"h": "water%20weird_xmm",
+			"c": 1
+		},
+		{
+			"h": "waxwork_rhw",
+			"c": 1
+		},
+		{
+			"h": "weasel_xmm",
+			"c": 1
+		},
+		{
+			"h": "werebear_xmm",
+			"c": 1
+		},
+		{
+			"h": "wereboar_xmm",
+			"c": 1
+		},
+		{
+			"h": "wererat_xmm",
+			"c": 1
+		},
+		{
+			"h": "wereraven_rhw",
+			"c": 1
+		},
+		{
+			"h": "weretiger_xmm",
+			"c": 1
+		},
+		{
+			"h": "werewolf_xmm",
+			"c": 1
+		},
+		{
+			"h": "werewyvern_fraif",
+			"c": 1
+		},
+		{
+			"h": "white%20dragon%20wyrmling_xmm",
+			"c": 1
+		},
+		{
+			"h": "wight_xmm",
+			"c": 1
+		},
+		{
+			"h": "wight%20lifedrinker_hotb",
+			"c": 1
+		},
+		{
+			"h": "wilfred%20godefroy_rhw",
+			"c": 1
+		},
+		{
+			"h": "will-o'-wisp_xmm",
+			"c": 1
+		},
+		{
+			"h": "winged%20kobold_xmm",
+			"c": 1
+		},
+		{
+			"h": "winter%20wolf_xmm",
+			"c": 1
+		},
+		{
+			"h": "wolf_xmm",
+			"c": 1
+		},
+		{
+			"h": "worg_xmm",
+			"c": 1
+		},
+		{
+			"h": "wraith_xmm",
+			"c": 1
+		},
+		{
+			"h": "wyvern_xmm",
+			"c": 1
+		},
+		{
+			"h": "xorn_xmm",
+			"c": 1
+		},
+		{
+			"h": "yeti_xmm",
+			"c": 1
+		},
+		{
+			"h": "yithian_rhw",
+			"c": 1
+		},
+		{
+			"h": "yochlol_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20black%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20blue%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20brass%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20bronze%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20copper%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20deep%20dragon_fraif",
+			"c": 1
+		},
+		{
+			"h": "young%20gold%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20green%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20red%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20remorhaz_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20silver%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "young%20spirit%20dragon_fraif",
+			"c": 1
+		},
+		{
+			"h": "young%20white%20dragon_xmm",
+			"c": 1
+		},
+		{
+			"h": "yuan-ti%20abomination_xmm",
+			"c": 1
+		},
+		{
+			"h": "yuan-ti%20infiltrator_xmm",
+			"c": 1
+		},
+		{
+			"h": "yuan-ti%20malison%20(type%201)_xmm",
+			"c": 1
+		},
+		{
+			"h": "yuan-ti%20malison%20(type%202)_xmm",
+			"c": 1
+		},
+		{
+			"h": "yuan-ti%20malison%20(type%203)_xmm",
+			"c": 1
+		},
+		{
+			"h": "zhentilar%20paladin%20of%20bane_fraif",
+			"c": 1
+		},
+		{
+			"h": "zhentilar%20soldier_fraif",
+			"c": 1
+		},
+		{
+			"h": "zombie_xmm",
+			"c": 1
+		},
+		{
+			"h": "zombie%20clot_rhw",
+			"c": 1
+		},
+		{
+			"h": "zombie%20plague%20spreader_rhw",
+			"c": 1
+		}
+	],
+	"sources": [
+		"XMM",
+		"RHW",
+		"XPHB",
+		"AU",
+		"AUD",
+		"FRAiF",
+		"XDMG",
+		"EFA",
+		"NF",
+		"WttHC",
+		"HotB",
+		"ABH",
+		"LFL"
+	],
+	"saveId": "9d2137e4-9935-42fd-a6be-3c62b4a23f57"
+}

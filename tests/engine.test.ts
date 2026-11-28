@@ -1,0 +1,88 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import {
+  attackProbs, dicePmf, expectedRoutine, hitPmfs, pmfMean, roundPmf, roundSplit, saveFailProb,
+  survival, addInto, type Attack,
+} from "../src/engine";
+import { PRESETS, compile, fight, prepMonster, schedule, type Build, type MonsterRecord } from "../src/model";
+
+const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const monsters = (read("../public/data/monsters.json") as MonsterRecord[]).map(prepMonster);
+const fixtures = read("./fixtures/survival.json") as {
+  monster: string; source: string; preset: string; level: number; ac: number; hp: number;
+  opener: boolean; pFail: number | null; stand: number[];
+}[];
+
+const atk = (toHit: number, dice: string, type = "slashing"): Attack => {
+  const m = dice.match(/(\d+)d(\d+)(?:\s*\+\s*(\d+))?/)!;
+  return { name: "x", toHit, kinds: "m", comps: [{ terms: [[+m[1], +m[2]]], flat: +(m[3] ?? 0), type }] };
+};
+const buildFrom = (key: string): Build => ({ ...structuredClone(PRESETS[key].spec), id: 1, slot: 0, on: true, open: false });
+
+describe("dice and attack rolls", () => {
+  it("dice pmf sums to 1 with the right mean", () => {
+    const p = dicePmf([[2, 6], [1, 4]], 5);
+    expect(p.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 12);
+    expect(pmfMean(p)).toBeCloseTo(7 + 2.5 + 5, 10);
+  });
+  it("hit chance has nat 1 / nat 20 floors", () => {
+    expect(attackProbs(5, 16, "normal").hit + attackProbs(5, 16, "normal").crit).toBeCloseTo(0.5);
+    expect(attackProbs(20, 10, "normal").miss).toBeCloseTo(0.05);
+    expect(attackProbs(0, 100, "adv").crit).toBeCloseTo(1 - 0.95 ** 2);
+  });
+  it("saves: no auto success, advantage squares the fail chance", () => {
+    expect(saveFailProb(15, 2, false)).toBeCloseTo(0.6);
+    expect(saveFailProb(15, 2, true)).toBeCloseTo(0.36);
+  });
+  it("resistance halves only the matching damage type", () => {
+    const a: Attack = { name: "Rend", toHit: 10, kinds: "m", comps: [
+      { terms: [[2, 6]], flat: 0, type: "slashing" }, { terms: [[1, 6]], flat: 0, type: "fire" }] };
+    const [hit] = hitPmfs(a, new Set(["slashing"]));
+    expect(pmfMean(hit)).toBeCloseTo(3.25 + 3.5, 10);
+  });
+});
+
+describe("rounds", () => {
+  const routine = [{ a: atk(7, "2d6+4"), n: 2 }, { a: atk(9, "3d8+5", "piercing"), n: 1 }];
+  it("round pmf mean equals the analytic expectation", () => {
+    expect(pmfMean(roundPmf(routine, 16, "normal", new Set()))).toBeCloseTo(expectedRoutine(routine, 16, "normal"), 10);
+  });
+  it.each([12, 16, 20])("reactive Shield equals +5 AC within a round (AC %i)", (ac) => {
+    const s = roundSplit(routine, ac, "normal", new Set(), true);
+    const shield = addInto(addInto(null, s.noCast), s.cast);
+    const plus5 = roundPmf(routine, ac + 5, "normal", new Set());
+    const n = Math.max(shield.length, plus5.length);
+    for (let i = 0; i < n; i++) expect(shield[i] ?? 0).toBeCloseTo(plus5[i] ?? 0, 12);
+  });
+  it("limited Shield sits between no Shield and Shield every round", () => {
+    const r = [{ a: atk(7, "2d6+4"), n: 3 }];
+    const sum = (p: Float64Array) => p.reduce((a, b) => a + b, 0);
+    const none = sum(survival({ routine: r, ac: 16, hp: 60, cap: 15 }));
+    const two = sum(survival({ routine: r, ac: 16, hp: 60, cap: 15, shieldSlots: 2 }));
+    const every = sum(survival({ routine: r, ac: 16, hp: 60, cap: 15, shieldSlots: null }));
+    expect(none).toBeLessThan(two);
+    expect(two).toBeLessThan(every);
+  });
+});
+
+describe("level schedules", () => {
+  it("parses 'base; level:value'", () => {
+    const f = schedule("15; 8:16; 12:17");
+    expect([1, 7, 8, 11, 12, 20].map(f)).toEqual([15, 15, 16, 16, 17, 17]);
+  });
+});
+
+describe("parity with the Python model (tests/fixtures/survival.json)", () => {
+  it("has fixtures", () => expect(fixtures.length).toBeGreaterThan(50));
+  it.each(fixtures.map((f) => [`${f.preset} vs ${f.monster} (L${f.level})`, f] as const))("%s", (_, f) => {
+    const m = monsters.find((x) => x.name === f.monster && x.src === f.source)!;
+    expect(m).toBeTruthy();
+    const cb = compile(buildFrom(f.preset));
+    expect(cb.hp(f.level)).toBe(f.hp);
+    expect(cb.ac(f.level)).toBe(f.ac);
+    const res = fight(m, cb, f.level, f.stand.length - 1);
+    expect(res.opener !== null).toBe(f.opener);
+    if (f.pFail !== null) expect(res.opener!.pFail).toBeCloseTo(f.pFail, 10);
+    f.stand.forEach((v, k) => expect(res.stand[k]).toBeCloseTo(v, 5));
+  });
+});

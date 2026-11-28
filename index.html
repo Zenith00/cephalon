@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Survival Lab · Cephalon</title>
+  <meta name="description" content="How long does your D&D 2024 build stay standing? Exact dice math against 690 real stat blocks.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="eyebrow">Cephalon · D&amp;D 2024 dice math</div>
+    <h1>Survival Lab</h1>
+    <p>How long does a build stay standing against real 2024 stat blocks? Every number is exact dice math over <span id="mcount">690</span> monsters: to-hit, crits, damage types, Multiattack and breath weapons.</p>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <a href="#duel" data-tab="duel">Duel</a>
+    <a href="#across" data-tab="across">Across CR</a>
+    <a href="#ac" data-tab="ac">AC &amp; to-hit</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="rack" aria-labelledby="rack-h">
+    <div class="rack-head">
+      <h2 id="rack-h">Builds</h2>
+      <span class="muted small" id="build-count"></span>
+    </div>
+    <ul class="builds" id="builds"></ul>
+    <div class="field">
+      <span>Add a build from a preset</span>
+      <div class="add-row">
+        <select id="preset-select" aria-label="Preset"></select>
+        <button class="btn primary" id="add-build" type="button">Add</button>
+      </div>
+      <span class="hint" id="preset-blurb"></span>
+    </div>
+    <div class="row2">
+      <label class="field"><span>Fight length (rounds)</span><input id="cap" type="number" min="2" max="40" value="10"></label>
+      <label class="field"><span>Standing after N rounds</span><input id="standN" type="number" min="1" max="20" value="3"></label>
+    </div>
+    <div class="note">
+      <p>Schedules: <code>15</code> or <code>15; 5:19</code> means 15 from level 1 and 19 from level 5. HP is the max hit die at level 1 plus the average after, with Con applied every level.</p>
+      <button class="linkbtn" id="reset" type="button">Reset builds to defaults</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="panel" id="tab-duel" aria-labelledby="duel-h">
+      <div>
+        <h2 id="duel-h">Duel</h2>
+        <p class="lede">One monster against every build. The monster opens with its breath weapon or other big save ability if it has one, uses it again when it recharges, and otherwise makes its full attack routine.</p>
+      </div>
+      <div class="controls">
+        <label class="field grow"><span>Monster</span><input id="mon-search" type="search" list="mon-list" placeholder="Search monsters" autocomplete="off"></label>
+        <datalist id="mon-list"></datalist>
+        <label class="field narrow"><span>Your level</span><input id="duel-level" type="number" min="1" max="20" placeholder="= CR"></label>
+      </div>
+      <div class="statblock" id="mon-card"><div class="muted">Loading monsters…</div></div>
+      <details class="custom" id="custom">
+        <summary>Make a custom monster</summary>
+        <div class="cm-grid">
+          <div class="row2">
+            <label class="field"><span>Name</span><input id="cm-name" type="text" value="Ogre Brute"></label>
+            <label class="field"><span>CR</span><input id="cm-cr" type="number" min="0" max="30" step="0.25" value="5"></label>
+          </div>
+          <div class="label">Attacks per turn</div>
+          <div class="cm-atk hint"><span>Count</span><span>To-hit</span><span>Damage</span><span>Type</span><span>Reach</span><span></span></div>
+          <div id="cm-atks" class="cm-grid"></div>
+          <div><button class="btn" type="button" id="cm-add-atk">Add attack</button></div>
+          <label class="check"><input type="checkbox" id="cm-sv-on"> Has a save ability (breath weapon etc.)</label>
+          <div class="row2">
+            <label class="field"><span>Save</span><select id="cm-sv-ab"><option>dex</option><option>con</option><option>str</option><option>wis</option><option>int</option><option>cha</option></select></label>
+            <label class="field"><span>DC</span><input id="cm-sv-dc" type="number" value="15"></label>
+            <label class="field"><span>Damage on a failed save</span><input id="cm-sv-dmg" type="text" value="12d6"></label>
+            <label class="field"><span>Type</span><select id="cm-sv-type"></select></label>
+            <label class="field"><span>Recharge</span><select id="cm-sv-re"><option value="5">5–6</option><option value="6">6</option><option value="4">4–6</option><option value="0">Once per fight</option></select></label>
+            <label class="check"><input type="checkbox" id="cm-sv-half" checked> Half damage on a success</label>
+          </div>
+          <div><button class="btn primary" type="button" id="cm-use">Fight this monster</button></div>
+        </div>
+      </details>
+      <div class="tablewrap" id="duel-table"></div>
+      <div class="grid2">
+        <div class="chart" id="ch-surv"></div>
+        <div class="chart" id="ch-dmg"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-across" aria-labelledby="across-h" hidden>
+      <div>
+        <h2 id="across-h">Across CR</h2>
+        <p class="lede">Every monster in the list, each fought one-on-one by your build at level = its CR (plus the offset). Lines show the average over monsters of that CR.</p>
+      </div>
+      <div class="controls">
+        <label class="field wide"><span>Measure</span>
+          <select id="metric">
+            <option value="rounds">Expected rounds survived</option>
+            <option value="stand">Chance still standing after N rounds</option>
+            <option value="rel">Rounds survived relative to a build</option>
+          </select></label>
+        <label class="field wide" id="rel-wrap" hidden><span>Relative to</span><select id="rel-build"></select></label>
+        <label class="field narrow"><span>Level offset</span><input id="offset" type="number" min="-5" max="5" value="0"></label>
+      </div>
+      <div class="progress" id="across-progress" aria-live="polite"></div>
+      <div class="chart" id="ch-across"></div>
+      <div class="tablewrap" id="across-bands"></div>
+    </section>
+
+    <section class="panel" id="tab-ac" aria-labelledby="ac-h" hidden>
+      <div>
+        <h2 id="ac-h">AC &amp; to-hit</h2>
+        <p class="lede">What monsters roll to hit, and what each point of AC buys. Each point removes the same 5% of hit chance, so it cuts a bigger share of damage the higher your AC already is.</p>
+      </div>
+      <div class="controls">
+        <label class="field wide"><span>Monster attack rolls</span>
+          <select id="ac-mode"><option value="normal">Normal</option><option value="adv">With Advantage</option><option value="dis">With Disadvantage</option></select></label>
+      </div>
+      <div class="chart" id="ch-tohit"></div>
+      <div class="grid2">
+        <div class="chart" id="ch-hit"></div>
+        <div class="chart" id="ch-marg"></div>
+      </div>
+    </section>
+
+    <footer class="note">
+      <p>Model: one-on-one, and the monster only targets you. Not modelled: legendary actions, monster spellcasting, healing, temp HP, Relentless Rage, Evasion. Monster data comes from the 5etools bestiary for 2024 sources (the 2024 Monster Manual and 12 others), parsed by the <code>analysis/</code> scripts in this repo.</p>
+    </footer>
+  </main>
+</div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
