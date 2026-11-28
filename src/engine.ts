@@ -39,6 +39,7 @@ export interface SaveAbility extends Damager {
   half: boolean;
   re: number | null; // recharge X-6
   lim: boolean; // limited use
+  auto?: boolean; // damage lands whatever the save (the save only avoids a rider)
 }
 export interface Opener {
   sv: SaveAbility;
@@ -71,7 +72,11 @@ export function d20(mode: RollMode): Pmf {
   return p;
 }
 
+/** toHit sentinel for attacks with no attack roll: always hit, never crit, Shield can't trigger. */
+export const AUTO_HIT = 999;
+
 export function attackProbs(toHit: number, ac: number, mode: RollMode) {
+  if (toHit >= AUTO_HIT) return { miss: 0, hit: 1, crit: 0 };
   const q = d20(mode);
   let hit = 0;
   for (let r = 2; r <= 19; r++) if (r + toHit >= ac) hit += q[r];
@@ -242,14 +247,17 @@ export function roundSplit(
         const pmf = states[up];
         if (!pmf) continue;
         const eff = up ? ac + 5 : ac;
-        let pHit = 0;
+        const auto = a.toHit >= AUTO_HIT;
+        let pHit = auto ? 1 : 0;
         let pBlock = 0;
-        for (let r = 2; r <= 19; r++) {
-          if (r + a.toHit < eff) continue;
-          if (shield && !up && r + a.toHit < ac + 5) pBlock += q[r];
-          else pHit += q[r];
+        if (!auto) {
+          for (let r = 2; r <= 19; r++) {
+            if (r + a.toHit < eff) continue;
+            if (shield && !up && r + a.toHit < ac + 5) pBlock += q[r];
+            else pHit += q[r];
+          }
         }
-        const pCrit = q[20];
+        const pCrit = auto ? 0 : q[20];
         let o = addInto(null, pmf, 1 - pCrit - pHit - pBlock);
         if (pHit) o = addInto(o, conv(pmf, hitP, limit), pHit);
         o = addInto(o, conv(pmf, critP, limit), pCrit);

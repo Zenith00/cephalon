@@ -1,7 +1,7 @@
 import "./styles.css";
 import { drawChart } from "./charts";
 import {
-  addInto, expectedRoutine, pmfMean, roundPmf, roundSplit, routineHitChance,
+  AUTO_HIT, addInto, expectedRoutine, pmfMean, roundPmf, roundSplit, routineHitChance,
   type Attack, type Pmf, type ResistGroup, type RollMode, type Routine, type SaveAbility,
 } from "./engine";
 import {
@@ -238,14 +238,19 @@ window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
 const monsterLabel = (m: Monster) => `${m.name} (${m.src}) · CR ${m.crs}`;
 const reachText = (k: string) => (k.includes("m") && k.includes("r") ? "melee or ranged" : k.includes("r") ? "ranged" : "melee");
 function renderMonCard(m: Monster) {
+  const toHit = (a: Attack) => (a.toHit >= AUTO_HIT ? "automatic hit (no roll, can't be Shielded)" : `<span class="num">+${a.toHit}</span> to hit`);
   const lines = (r: Routine) => r.map(({ a, n }) =>
-    `<li>${n}× ${esc(a.name)}: <span class="num">+${a.toHit}</span> to hit, ${esc(dmgText(a.comps))} <span class="muted">(${reachText(a.kinds)})</span></li>`).join("");
+    `<li>${n}× ${esc(a.name)}: ${toHit(a)}, ${esc(dmgText(a.comps))} <span class="muted">(${reachText(a.kinds)})</span></li>`).join("");
   const sv = m.sv;
   const recharge = sv?.re ? `, recharge ${sv.re}–6` : sv?.lim ? ", limited use" : "";
+  const svName = sv ? sv.name.replace(/\s*\((?:Recharge[^)]*|\d+\/Day[^)]*)\)/i, "") : "";
+  const svText = !sv ? "" : sv.auto
+    ? `${esc(svName)}: ${esc(dmgText(sv.comps))}, no save against the damage (a ${esc(sv.ab.toUpperCase())} DC ${sv.dc ?? "?"} save only avoids the rider)${recharge}`
+    : `${esc(svName)}: ${esc(sv.ab.toUpperCase())} save DC ${sv.dc ?? "?"}, ${esc(dmgText(sv.comps))}${sv.half ? ", half on a success" : ""}${recharge}`;
   $("#mon-card").innerHTML = `<div class="nm">${esc(m.name)}</div>
-    <div class="num">CR ${esc(m.crs)}${m.ac ? ` · AC ${m.ac}` : ""}${m.hp ? ` · ${m.hp} HP` : ""} · ${esc(m.src)}</div>
+    <div class="num">CR ${esc(m.crs)}${m.ac ? ` · AC ${m.ac}` : ""}${m.hp ? ` · ${m.hp} HP` : ""} · ${esc(m.src)}${m.extra ? ` <span class="tag">older book</span>` : ""}</div>
     <div><span class="label">Attack routine</span><ul>${m.rt.length ? lines(m.rt) : "<li>No attack rolls</li>"}</ul></div>
-    ${sv ? `<div><span class="label">Save ability</span> ${esc(sv.name.replace(/\s*\((?:Recharge[^)]*|\d+\/Day[^)]*)\)/i, ""))}: ${esc(sv.ab.toUpperCase())} save DC ${sv.dc ?? "?"}, ${esc(dmgText(sv.comps))}${sv.half ? ", half on a success" : ""}${recharge}</div>` : ""}`;
+    ${sv ? `<div><span class="label">Save ability</span> ${svText}</div>` : ""}`;
 }
 /** Damage distribution of one attack round (with Shield available if the build has it). */
 function attackRoundPmf(cb: Compiled, routine: Routine, ac: number): Pmf {
@@ -291,7 +296,7 @@ function renderDuel() {
       <td>${pct(r.f.stand[N])}</td></tr>`).join("")}</tbody></table>
     <p class="note">Rounds: expected rounds survived in a fight of up to ${C} rounds ("+" means you're usually still up at the end). Hit %: the monster's chance to hit you. Dmg/round: average damage from one round of its attacks, after Shield and resistance. Fail save: your chance to fail its breath weapon or other save ability.</p>`;
   drawChart($("#ch-surv"), {
-    title: "Chance you're still standing",
+    title: "Likelihood of still being up",
     sub: `Level ${lvl} vs ${m.name}, by round`,
     x: [...Array(C + 1).keys()], xTitle: "Round", xTipFmt: (l) => `After round ${l}`,
     series: res.map((r) => ({ name: r.b.name, color: color(r.b), values: [...r.f.stand] })),
@@ -389,7 +394,7 @@ $("#cm-use").addEventListener("click", () => {
     };
   }
   duelMonster = {
-    name: inputVal("#cm-name") || "Custom monster", src: "custom", cr, crs: String(cr), ac: null, hp: null,
+    name: inputVal("#cm-name") || "Custom monster", src: "custom", cr, crs: String(cr), ac: null, hp: null, extra: true,
     atks: atks.map((x) => x.atk), rt: R(() => true), rm: R((k) => k.includes("m")), rr: R((k) => k.includes("r")), sv,
   };
   $<HTMLInputElement>("#mon-search").value = "";
@@ -403,7 +408,8 @@ let acrossToken = 0;
 async function computeAcross(act: { b: Build; cb: Compiled }[]) {
   const C = cap();
   const off = +inputVal("#offset") || 0;
-  const key = JSON.stringify([act.map((x) => x.b), C, off]);
+  const withExtra = $<HTMLInputElement>("#across-extra").checked;
+  const key = JSON.stringify([act.map((x) => x.b), C, off, withExtra]);
   if (across?.key === key) return across;
   const token = ++acrossToken;
   const G = CR_GROUPS.length;
@@ -411,7 +417,7 @@ async function computeAcross(act: { b: Build; cb: Compiled }[]) {
     rounds: new Float64Array(G), stand: Array.from({ length: G }, () => new Float64Array(C + 1)), n: new Float64Array(G),
     bandRounds: new Float64Array(BANDS.length), bandN: new Float64Array(BANDS.length),
   }));
-  const list = monsters.filter((m) => m.rt.length);
+  const list = monsters.filter((m) => m.rt.length && (withExtra || !m.extra));
   const prog = $("#across-progress");
   for (let i = 0; i < list.length; i++) {
     const m = list[i];
@@ -471,7 +477,7 @@ async function renderAcross() {
   }[metric];
   const title = {
     rounds: `Expected rounds survived (fight of up to ${data.cap} rounds)`,
-    stand: `Chance you're still standing after ${N} rounds`,
+    stand: `Likelihood of still being up after ${N} rounds`,
     rel: `Rounds survived relative to ${act[refIdx].b.name}`,
   }[metric];
   drawChart($("#ch-across"), {
@@ -489,17 +495,18 @@ async function renderAcross() {
 $("#metric").addEventListener("change", () => void renderAcross());
 $("#rel-build").addEventListener("change", (e) => { relChoice = +(e.target as HTMLSelectElement).value; void renderAcross(); });
 $("#offset").addEventListener("input", () => scheduleUpdate());
+$("#across-extra").addEventListener("change", () => scheduleUpdate());
 
 /* ---- AC & to-hit */
 function renderAC() {
   const mode = inputVal("#ac-mode") as RollMode;
-  const list = monsters.filter((m) => m.rt.length);
+  const list = monsters.filter((m) => m.rt.length && !m.extra); // 2024 books only
   const groups: number[][] = CR_GROUPS.map(() => []);
   for (const m of list) {
     let t = 0;
     let n = 0;
-    for (const { a, n: c } of m.rt) { t += a.toHit * c; n += c; }
-    groups[crGroup(m.cr)].push(t / n);
+    for (const { a, n: c } of m.rt) if (a.toHit < AUTO_HIT) { t += a.toHit * c; n += c; }
+    if (n) groups[crGroup(m.cr)].push(t / n);
   }
   const quant = (arr: number[], p: number) => {
     if (!arr.length) return null;
@@ -553,7 +560,11 @@ fetch(`${import.meta.env.BASE_URL}data/monsters.json`)
   })
   .then((data) => {
     monsters = data.map(prepMonster).sort((a, b) => a.cr - b.cr || a.name.localeCompare(b.name));
-    $("#mcount").textContent = String(monsters.length);
+    const extras = monsters.filter((m) => m.extra);
+    $("#mcount").textContent = String(monsters.length - extras.length);
+    $("#extra-count").textContent = extras.length
+      ? `Include ${extras.length} older-book monsters (${extras.map((m) => m.name).join(", ")})`
+      : "Include older-book monsters";
     $<HTMLInputElement>("#mon-search").placeholder = `Search ${monsters.length} monsters`;
     $("#mon-list").innerHTML = monsters.map((m) => `<option value="${esc(monsterLabel(m))}"></option>`).join("");
     duelMonster = monsters.find((m) => m.name === "Adult Red Dragon") ?? monsters[0];

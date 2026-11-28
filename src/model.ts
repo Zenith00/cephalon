@@ -19,10 +19,12 @@ export interface MonsterRecord {
   n: string; s: string; cr: number; crs: string; ac: number | null; hp: number | null;
   atk: [string, number, string, RawComp[]][];
   rt: [number, number][]; rm: [number, number][]; rr: [number, number][];
-  sv: { n: string; ab: string; dc: number | null; c: RawComp[]; half: boolean; re: number | null; lim: boolean } | null;
+  sv: { n: string; ab: string; dc: number | null; c: RawComp[]; half: boolean; re: number | null; lim: boolean; auto?: boolean } | null;
+  x?: number; // 1 = extra monster from an older book (Duel only by default)
 }
 export interface Monster {
   name: string; src: string; cr: number; crs: string; ac: number | null; hp: number | null;
+  extra: boolean;
   atks: Attack[];
   rt: Routine; // all attacks
   rm: Routine; // melee (or thrown) attacks only
@@ -35,9 +37,12 @@ export function prepMonster(r: MonsterRecord): Monster {
   const atks: Attack[] = r.atk.map(([name, toHit, kinds, cs]) => ({ name, toHit, kinds, comps: comps(cs) }));
   const R = (arr: [number, number][]): Routine => arr.map(([i, n]) => ({ a: atks[i], n }));
   return {
-    name: r.n, src: r.s, cr: r.cr, crs: r.crs, ac: r.ac, hp: r.hp, atks,
+    name: r.n, src: r.s, cr: r.cr, crs: r.crs, ac: r.ac, hp: r.hp, extra: !!r.x, atks,
     rt: R(r.rt), rm: R(r.rm), rr: R(r.rr),
-    sv: r.sv && { name: r.sv.n, ab: r.sv.ab, dc: r.sv.dc, comps: comps(r.sv.c), half: r.sv.half, re: r.sv.re, lim: r.sv.lim },
+    sv: r.sv && {
+      name: r.sv.n, ab: r.sv.ab, dc: r.sv.dc, comps: comps(r.sv.c), half: r.sv.half, re: r.sv.re, lim: r.sv.lim,
+      auto: !!r.sv.auto,
+    },
   };
 }
 
@@ -173,7 +178,7 @@ export function chooseOpener(m: Monster, cb: Compiled, lvl: number, ac: number, 
   const sv = m.sv;
   if (!sv) return null;
   const dc = sv.dc || Math.floor(10 + (m.cr || 0) / 2);
-  const pFail = saveFailProb(dc, cb.saveBonus(sv.ab, lvl), cb.saveAdv(sv.ab, lvl));
+  const pFail = sv.auto ? 1 : saveFailProb(dc, cb.saveBonus(sv.ab, lvl), cb.saveAdv(sv.ab, lvl));
   const expected = meanDamage(sv) * (pFail + (1 - pFail) * (sv.half ? 0.5 : 0));
   if (sv.re || sv.lim || expected >= expectedRoutine(routine, ac, cb.mode)) return { sv, pFail };
   return null;

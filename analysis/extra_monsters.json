@@ -1,0 +1,9 @@
+{
+	"fileType": "bestiary-sublist",
+	"note": "Extra monsters from older books, offered in the website's Duel view only. Not part of dnd_2024_maths.json, so the 2024 averages and the Python reports are unaffected.",
+	"items": [
+		{ "h": "red%20greatwyrm_ftd", "c": 1 },
+		{ "h": "marut_mpmm", "c": 1 },
+		{ "h": "elder%20tempest_mpmm", "c": 1 }
+	]
+}

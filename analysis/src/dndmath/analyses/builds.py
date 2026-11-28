@@ -147,7 +147,7 @@ def choose_opener(m, b: Build, lvl: int, ac: int, routine):
     sv = max(cands, key=lambda s: s.mean_damage)
     dc = sv.dc or int(10 + (m.cr or 0) / 2)
     adv = sv.ability in b.save_adv(lvl)
-    p_fail = combat.save_fail_prob(dc, b.save_bonus(sv.ability, lvl), adv)
+    p_fail = 1.0 if sv.unavoidable else combat.save_fail_prob(dc, b.save_bonus(sv.ability, lvl), adv)
     expected = sv.mean_damage * (p_fail + (1 - p_fail) * (0.5 if sv.half_on_success else 0))
     if sv.recharge or sv.limited or expected >= combat.expected_routine_damage(routine, ac, b.mode):
         return sv, p_fail

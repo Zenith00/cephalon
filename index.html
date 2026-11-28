@@ -41,7 +41,7 @@
     </div>
     <div class="row2">
       <label class="field"><span>Fight length (rounds)</span><input id="cap" type="number" min="2" max="40" value="10"></label>
-      <label class="field"><span>Standing after N rounds</span><input id="standN" type="number" min="1" max="20" value="3"></label>
+      <label class="field"><span>Still up after N rounds</span><input id="standN" type="number" min="1" max="20" value="3"></label>
     </div>
     <div class="note">
       <p>Schedules: <code>15</code> or <code>15; 5:19</code> means 15 from level 1 and 19 from level 5. HP is the max hit die at level 1 plus the average after, with Con applied every level.</p>
@@ -100,11 +100,12 @@
         <label class="field wide"><span>Measure</span>
           <select id="metric">
             <option value="rounds">Expected rounds survived</option>
-            <option value="stand">Chance still standing after N rounds</option>
+            <option value="stand">Likelihood of still being up after N rounds</option>
             <option value="rel">Rounds survived relative to a build</option>
           </select></label>
         <label class="field wide" id="rel-wrap" hidden><span>Relative to</span><select id="rel-build"></select></label>
         <label class="field narrow"><span>Level offset</span><input id="offset" type="number" min="-5" max="5" value="0"></label>
+        <label class="check"><input type="checkbox" id="across-extra"> <span id="extra-count">Include older-book monsters</span></label>
       </div>
       <div class="progress" id="across-progress" aria-live="polite"></div>
       <div class="chart" id="ch-across"></div>

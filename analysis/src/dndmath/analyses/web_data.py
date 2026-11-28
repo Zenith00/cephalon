@@ -16,6 +16,7 @@ import pandas as pd
 from dndmath import combat
 from dndmath.analyses import Analysis, register
 from dndmath.analyses.builds import BUILDS, choose_opener
+from dndmath.data import load_monsters
 from dndmath.dice import Dice
 from dndmath.report import Report
 
@@ -33,7 +34,9 @@ PRESET_FOR = {
 }
 FIXTURE_MONSTERS = [
     "Goblin Warrior", "Ogre", "Owlbear", "Hydra", "Aboleth", "Adult Red Dragon",
-    "Adult Blue Dragon", "Purple Worm", "Ancient Red Dragon", "Lich",
+    "Adult Blue Dragon", "Purple Worm", "Ancient Red Dragon", "Lich", "Tarrasque",
+    # older-book extras: 2014-style breath wording, automatic hits, unavoidable damage
+    "Red Greatwyrm", "Marut", "Elder Tempest",
 ]  # fmt: skip
 FIXTURE_CAP = 10
 
@@ -68,6 +71,7 @@ def monster_record(m) -> dict:
         "sv": None if sv is None else {
             "n": sv.name, "ab": sv.ability, "dc": sv.dc, "c": _comps(sv.components),
             "half": sv.half_on_success, "re": sv.recharge, "lim": sv.limited,
+            **({"auto": True} if sv.unavoidable else {}),
         },
     }  # fmt: skip
 
@@ -110,16 +114,20 @@ class WebData(Analysis):
 
     def add_arguments(self, p):
         p.add_argument("--site-dir", type=Path, default=Path(".."),
-                       help="website root (default: .., the repo root)")  # fmt: skip
+                       help="website root (default: .., the repo root)")
+        p.add_argument("--extra", type=Path, default=Path("extra_monsters.json"),
+                       help="sublist of extra (older-book) monsters, flagged x=1 in the export")  # fmt: skip
 
     def run(self, monsters, args) -> Report:
         recs = [monster_record(m) for m in monsters if m.cr is not None]
+        extra = load_monsters(args.extra, args.cache_dir, args.refresh) if args.extra.exists() else []
+        recs += [{**monster_record(m), "x": 1} for m in extra]
         data_path = args.site_dir / "public" / "data" / "monsters.json"
         data_path.parent.mkdir(parents=True, exist_ok=True)
         lines = ",\n".join(json.dumps(r, separators=(",", ":")) for r in recs)
         data_path.write_text("[\n" + lines + "\n]\n", encoding="utf-8")
 
-        fx = fixtures(monsters)
+        fx = fixtures([*monsters, *extra])
         fx_path = args.site_dir / "tests" / "fixtures" / "survival.json"
         fx_path.parent.mkdir(parents=True, exist_ok=True)
         fx_path.write_text(json.dumps(fx, indent=1) + "\n", encoding="utf-8")

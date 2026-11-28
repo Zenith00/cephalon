@@ -8,11 +8,17 @@ the Shield and Absorb Elements reactions, and Advantage/Disadvantage.
 - **Duel**: one monster against every build. Survival curve by round, and the
   distribution of damage from one round of attacks.
 - **Across CR**: every monster, each fought at level = its CR. Expected rounds survived,
-  chance to still be standing, or rounds relative to another build.
+  likelihood of still being up, or rounds relative to another build.
 - **AC & to-hit**: monster to-hit by CR, hit chance by your AC, and what one more point
   of AC is worth.
 
 Builds are editable, start from presets, and are saved in the browser.
+
+A few headline monsters from older books (Red Greatwyrm, Marut, Elder Tempest) are
+listed in `analysis/extra_monsters.json`. They can be picked in Duel and optionally
+counted in Across CR; the AC charts and the Python reports stay 2024-only. To add more,
+put their 5etools hashes (`name_source`, e.g. `marut_mpmm`) in that file and run
+`npm run data`.
 
 ## Layout
 

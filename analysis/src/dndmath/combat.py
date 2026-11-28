@@ -15,7 +15,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from dndmath.model import Attack
+from dndmath.model import AUTO_HIT, Attack
 
 Routine = Sequence[tuple[Attack, int]]
 ROLL_MODES = ("normal", "adv", "dis")
@@ -39,6 +39,8 @@ def d20(mode: str = "normal") -> np.ndarray:
 
 def attack_probs(to_hit: int, ac: float, mode: str = "normal") -> tuple[float, float, float]:
     """(P(miss), P(normal hit), P(crit))."""
+    if to_hit >= AUTO_HIT:  # no attack roll: always hits, never crits
+        return 0.0, 1.0, 0.0
     q = d20(mode)
     rolls = np.arange(1, 21)
     crit = q[19]
@@ -149,13 +151,17 @@ def round_pmf_split(
             new: dict[bool, np.ndarray | None] = {False: None, True: None}
             for up, pmf in states.items():
                 eff = ac + 5 if up else ac
-                p_crit = q[19]
-                mid = (rolls > 1) & (rolls < 20)
-                hits = mid & (rolls + atk.to_hit >= eff)
-                blockable = hits & (rolls + atk.to_hit < ac + 5) if (shield and not up) else hits & False
-                p_hit = q[hits & ~blockable].sum()
-                p_block = q[blockable].sum()
-                p_miss = 1 - p_crit - p_hit - p_block
+                if atk.to_hit >= AUTO_HIT:  # no attack roll: hits, never crits, Shield can't trigger
+                    p_crit, p_hit, p_block, p_miss = 0.0, 1.0, 0.0, 0.0
+                else:
+                    p_crit = q[19]
+                    mid = (rolls > 1) & (rolls < 20)
+                    hits = mid & (rolls + atk.to_hit >= eff)
+                    blockable = (hits & (rolls + atk.to_hit < ac + 5) if (shield and not up)
+                                 else hits & False)  # fmt: skip
+                    p_hit = q[hits & ~blockable].sum()
+                    p_block = q[blockable].sum()
+                    p_miss = 1 - p_crit - p_hit - p_block
                 out = p_miss * pmf
                 out = _add(out, p_hit * np.convolve(pmf, hit_pmf))
                 out = _add(out, p_crit * np.convolve(pmf, crit_pmf))

@@ -96,6 +96,36 @@ def test_save_fail_prob():
     assert combat.save_fail_prob(15, 2, adv=True) == pytest.approx(0.36)
 
 
+@pytest.mark.parametrize("entry, dmg, half, unavoidable", [
+    ("Each creature in that area must make a {@dc 24} Dexterity saving throw, taking 91 "
+     "({@damage 26d6}) fire damage on a failed save, or half as much damage on a successful one.",
+     91, True, False),
+    ("Each creature in that area must make a {@dc 26} Dexterity saving throw. On a failed save, "
+     "the creature takes 78 ({@damage 12d12}) fire damage. On a successful save, the creature "
+     "takes half as much damage.", 78, True, False),
+    ("Every creature in that area takes 45 radiant damage. Each creature that takes any of this "
+     "damage must succeed on a {@dc 20} Wisdom saving throw or be {@condition stunned}.",
+     45, False, True),
+])  # fmt: skip
+def test_legacy_save_wording(entry, dmg, half, unavoidable):
+    from dndmath.model import SaveAction
+
+    sv = SaveAction.from_legacy_action({"name": "Blast {@recharge 5}", "entries": [entry]}, "action")
+    assert sv.recharge == 5 and sv.mean_damage == pytest.approx(dmg)
+    assert sv.half_on_success == half and sv.unavoidable == unavoidable
+
+
+def test_automatic_hit_attack():
+    from dndmath.model import AUTO_HIT
+
+    a = Attack.from_action({"name": "Unerring Slam", "entries": [
+        "{@atk mw} automatic hit, reach 5 ft., one target. {@h}60 force damage."]}, "action")  # fmt: skip
+    assert a.to_hit == AUTO_HIT and a.mean_damage == 60
+    assert combat.attack_probs(a.to_hit, 30) == (0.0, 1.0, 0.0)
+    no_cast, cast = combat.round_pmf_split([(a, 2)], 25)
+    assert cast.sum() == 0 and no_cast[120] == pytest.approx(1)  # Shield can't stop it
+
+
 def test_routine_parsing():
     claw, bite, bow = atk("Claw"), atk("Bite", dmg="2d10 + 4"), atk("Longbow", dmg="1d8 + 3")
     attacks = [claw, bite, bow]

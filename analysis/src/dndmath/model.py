@@ -182,8 +182,10 @@ class Attack:
     def from_action(cls, action: dict, section: str) -> Attack | None:
         text = " ".join(flatten_entries(action.get("entries")))
         atk, hit = _ATK.search(text), _HIT.search(text)
-        if not atk or not hit:
+        auto = bool(atk) and not hit and re.search(r"automatic(?:ally)? hit", text, re.I)
+        if not atk or not (hit or auto):
             return None
+        to_hit = int(hit.group(1)) if hit else AUTO_HIT
         kinds = tuple(k.strip()[0] for k in atk.group(1).split(","))
         hit_text = text.split("{@h}", 1)[1] if "{@h}" in text else ""
         hit_text = hit_text.split("{@hom}", 1)[0]
@@ -192,13 +194,16 @@ class Attack:
             name=strip_tags(action.get("name", "?")),
             section=section,
             kinds=kinds,
-            to_hit=int(hit.group(1)),
+            to_hit=to_hit,
             damage=damage,
             excluded_damage=excluded,
             text=strip_tags(text),
             components=tuple(components),
         )
 
+
+# to_hit sentinel for attacks that hit automatically (no roll: no miss, no crit, no Shield)
+AUTO_HIT = 999
 
 _SAVE = re.compile(r"\{@actSave (\w+)\}")
 _SAVE_DC = re.compile(r"\{@dc (\d+)\}")
@@ -219,6 +224,7 @@ class SaveAction:
     recharge: int | None  # e.g. 5 for "Recharge 5-6"
     limited: bool  # x/Day etc.
     text: str = ""
+    unavoidable: bool = False  # damage lands regardless of the save (save only avoids a rider)
 
     @property
     def mean_damage(self) -> float:
@@ -249,6 +255,61 @@ class SaveAction:
             limited=bool(re.search(r"/Day|\d/", raw_name)),
             text=strip_tags(text),
         )
+
+    @classmethod
+    def from_legacy_action(cls, action: dict, section: str) -> SaveAction | None:
+        """Older-book wordings:
+
+        * "...must make a {@dc 24} Dexterity saving throw, taking 91 ({@damage 26d6}) fire
+          damage on a failed save, or half as much damage on a successful one."
+        * "...must make a {@dc 26} Dexterity saving throw. On a failed save, the creature
+          takes 78 ({@damage 12d12}) fire damage. On a successful save, ... half as much."
+        * "Every creature in that area takes 45 radiant damage. Each creature ... must
+          succeed on a {@dc 20} Wisdom saving throw or be stunned" (damage unavoidable).
+
+        Only damaging saves are returned."""
+        text = " ".join(flatten_entries(action.get("entries")))
+        m = _LEGACY_SAVE.search(text)
+        if not m:
+            return None
+        rest = text[m.end() :]
+        unavoidable = False
+        after_fail = re.match(r"\.\s*On a failed save,?", rest)
+        if after_fail:
+            fail = re.split(r"\.(?:\s|$)", rest[after_fail.end() :])[0]
+        else:
+            fail = re.split(r"on a failed save|\.(?:\s|$)", rest)[0]
+        if not re.search(r"\{@damage|\b\d+ \w+ damage", fail):
+            # damage dealt before the save is mentioned, with no save against it
+            before = re.split(r"\.(?:\s|$)", text[: m.start()])
+            hits = [s for s in before if re.search(r"\btakes? \d+", s)]
+            if not hits:
+                return None
+            fail = hits[-1][re.search(r"\btakes? ", hits[-1]).end() :]
+            unavoidable = True
+        damage, _, components = parse_hit_damage(fail[re.search(r"\d", fail).start() :])
+        if damage.mean <= 0:
+            return None
+        raw_name = action.get("name", "?")
+        rc = _RECHARGE.search(raw_name)
+        return cls(
+            name=strip_tags(raw_name),
+            section=section,
+            ability=m.group(2)[:3].lower(),
+            dc=int(m.group(1)),
+            damage=damage,
+            components=tuple(components),
+            half_on_success=not unavoidable and bool(re.search(r"half as much damage", rest)),
+            recharge=int(rc.group(1) or 6) if rc else None,
+            limited=bool(re.search(r"/Day|\d/", raw_name)),
+            text=strip_tags(text),
+            unavoidable=unavoidable,
+        )
+
+
+_LEGACY_SAVE = re.compile(
+    r"\{@dc (\d+)\}\s*(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw"
+)
 
 
 # -------------------------------------------------------------- multiattack
@@ -408,6 +469,7 @@ class Monster:
         save_actions: list[str] = []
         saves: list[SaveAction] = []
         multiattack = None
+        legacy_format = "{@actSave" not in json.dumps(raw)  # 2014-era stat block wording
         for section in SECTIONS:
             for act in raw.get(section) or []:
                 if not isinstance(act, dict):
@@ -422,6 +484,11 @@ class Monster:
                     save_actions.append(f"{section}:{strip_tags(act.get('name', '?'))}")
                     sv = SaveAction.from_action(act, section)
                     if sv:
+                        saves.append(sv)
+                elif legacy_format and "saving throw" in json.dumps(act):
+                    sv = SaveAction.from_legacy_action(act, section)
+                    if sv:
+                        save_actions.append(f"{section}:{strip_tags(act.get('name', '?'))}")
                         saves.append(sv)
 
         action_attacks = [a for a in attacks if a.section == "action"]
