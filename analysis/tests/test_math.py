@@ -126,6 +126,23 @@ def test_automatic_hit_attack():
     assert cast.sum() == 0 and no_cast[120] == pytest.approx(1)  # Shield can't stop it
 
 
+def test_one_reaction_per_round():
+    rend = Attack("Rend", "action", ("m",), 12, Dice.parse("1d10 + 8 + 2d4"),
+                  components=((Dice.parse("1d10 + 8"), "slashing"), (Dice.parse("2d4"), "fire")))  # fmt: skip
+    routine = [(rend, 3)]
+    none, shielded, absorbed = combat.round_pmf_reaction(routine, 18, allow_shield=True, allow_absorb=True)
+    assert none.sum() + shielded.sum() + absorbed.sum() == pytest.approx(1)
+    # without Absorb it reduces to the plain Shield split
+    n2, s2 = combat.round_pmf_split(routine, 18)
+    n3, s3, a3 = combat.round_pmf_reaction(routine, 18, allow_absorb=False)
+    assert np.allclose(n2, n3) and np.allclose(s2, s3) and a3.sum() == 0
+    # having Absorb available as well can only help
+    both = combat.pmf_mean(none) + combat.pmf_mean(shielded) + combat.pmf_mean(absorbed)
+    assert both < combat.pmf_mean(n2) + combat.pmf_mean(s2)
+    # Absorb only fires on hits Shield can't stop: P(absorb) = P(first landing hit is a crit or beats AC+5)
+    assert 0 < absorbed.sum() < 1
+
+
 def test_routine_parsing():
     claw, bite, bow = atk("Claw"), atk("Bite", dmg="2d10 + 4"), atk("Longbow", dmg="1d8 + 3")
     attacks = [claw, bite, bow]

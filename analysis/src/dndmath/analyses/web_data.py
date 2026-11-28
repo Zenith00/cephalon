@@ -35,6 +35,8 @@ PRESET_FOR = {
 FIXTURE_MONSTERS = [
     "Goblin Warrior", "Ogre", "Owlbear", "Hydra", "Aboleth", "Adult Red Dragon",
     "Adult Blue Dragon", "Purple Worm", "Ancient Red Dragon", "Lich", "Tarrasque",
+    # elemental riders on attacks without an elemental breath: Shield vs Absorb choice
+    "Fire Giant", "Salamander", "Efreeti",
     # older-book extras: 2014-style breath wording, automatic hits, unavoidable damage
     "Red Greatwyrm", "Marut", "Elder Tempest",
 ]  # fmt: skip

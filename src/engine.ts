@@ -230,35 +230,49 @@ export function routineHitChance(routine: Routine, ac: number, mode: RollMode, a
   return n ? t / n : NaN;
 }
 
+export const hasElemental = (routine: Routine) =>
+  routine.some(({ a }) => a.comps.some((c) => ELEMENTAL.has(c.type)));
+
 /**
- * Damage from one round of `routine`, split by whether Shield was cast.
- * With `shield`, it is cast the first time an attack would hit but would miss
- * against AC + 5; it then lasts the rest of the round. Attacks resolve in order.
+ * One round of attacks with ONE reaction (mirrors combat.round_pmf_reaction):
+ * - Shield first: the first hit that would miss against AC + 5 (never a nat 20 or an
+ *   automatic hit) triggers it; +5 AC lasts the rest of the round.
+ * - Otherwise Absorb Elements on a landed hit carrying elemental damage: that hit's and
+ *   later hits' elemental damage is halved. While Shield is available the reaction is
+ *   held for it, so Absorb is only used on the round's last attack.
  * `avoidMelee` is the chance each melee-only attack never reaches you.
- * The two sub-distributions sum to 1.
+ * Returns sub-distributions (no reaction, Shield cast, Absorb cast) summing to 1.
  */
-export function roundSplit(
+export function roundReaction(
   routine: Routine, ac: number, mode: RollMode, resist: ReadonlySet<string>,
-  shield: boolean, limit = Infinity, avoidMelee = 0,
-): { noCast: Pmf; cast: Pmf } {
+  allowShield: boolean, allowAbsorb: boolean, limit = Infinity, avoidMelee = 0,
+): { none: Pmf; shield: Pmf; absorb: Pmf } {
   const q = d20(mode);
-  let states: [Pmf | null, Pmf | null] = [Float64Array.of(1), null]; // [shield down, up]
+  const absorbed = new Set([...resist, ...ELEMENTAL]);
+  // 0 = reaction free, 1 = Shield up, 2 = Absorb Elements up
+  let states: (Pmf | null)[] = [Float64Array.of(1), null, null];
+  const total = routine.reduce((t, { n }) => t + n, 0);
+  let k = 0;
   for (const { a, n } of routine) {
     const [hitP, critP] = hitPmfs(a, resist);
-    for (let k = 0; k < n; k++) {
-      const next: [Pmf | null, Pmf | null] = [null, null];
-      for (const up of [0, 1] as const) {
-        const pmf = states[up];
+    const elemental = allowAbsorb && a.comps.some((c) => ELEMENTAL.has(c.type));
+    const [aHit, aCrit] = allowAbsorb ? hitPmfs(a, absorbed) : [hitP, critP];
+    const auto = a.toHit >= AUTO_HIT;
+    const reach = reachFactor(a, avoidMelee);
+    for (let c = 0; c < n; c++) {
+      k++;
+      const elem = elemental && (!allowShield || k === total);
+      const next: (Pmf | null)[] = [null, null, null];
+      for (const st of [0, 1, 2] as const) {
+        const pmf = states[st];
         if (!pmf) continue;
-        const eff = up ? ac + 5 : ac;
-        const auto = a.toHit >= AUTO_HIT;
-        const reach = reachFactor(a, avoidMelee);
+        const eff = st === 1 ? ac + 5 : ac;
         let pHit = auto ? 1 : 0;
         let pBlock = 0;
         if (!auto) {
           for (let r = 2; r <= 19; r++) {
             if (r + a.toHit < eff) continue;
-            if (shield && !up && r + a.toHit < ac + 5) pBlock += q[r];
+            if (allowShield && st === 0 && r + a.toHit < ac + 5) pBlock += q[r];
             else pHit += q[r];
           }
         }
@@ -266,16 +280,32 @@ export function roundSplit(
         pHit *= reach;
         pBlock *= reach;
         pCrit *= reach;
-        let o = addInto(null, pmf, 1 - pCrit - pHit - pBlock);
-        if (pHit) o = addInto(o, conv(pmf, hitP, limit), pHit);
-        o = addInto(o, conv(pmf, critP, limit), pCrit);
-        next[up] = next[up] ? addInto(next[up], o) : o;
+        const useAbsorbed = st === 2 || (st === 0 && elem);
+        const [h, cr] = useAbsorbed ? [aHit, aCrit] : [hitP, critP];
+        let landed: Pmf | null = null;
+        if (pHit) landed = addInto(landed, conv(pmf, h, limit), pHit);
+        if (pCrit) landed = addInto(landed, conv(pmf, cr, limit), pCrit);
+        next[st] = addInto(next[st], pmf, 1 - pCrit - pHit - pBlock);
+        if (landed) {
+          const to = st === 0 && elem ? 2 : st;
+          next[to] = addInto(next[to], landed);
+        }
         if (pBlock) next[1] = addInto(next[1], pmf, pBlock);
       }
       states = next;
     }
   }
-  return { noCast: states[0] ?? Float64Array.of(0), cast: states[1] ?? Float64Array.of(0) };
+  const z = Float64Array.of(0);
+  return { none: states[0] ?? z, shield: states[1] ?? z, absorb: states[2] ?? z };
+}
+
+/** Round damage split by whether Shield was cast (no Absorb Elements). */
+export function roundSplit(
+  routine: Routine, ac: number, mode: RollMode, resist: ReadonlySet<string>,
+  shield: boolean, limit = Infinity, avoidMelee = 0,
+): { noCast: Pmf; cast: Pmf } {
+  const r = roundReaction(routine, ac, mode, resist, shield, false, limit, avoidMelee);
+  return { noCast: r.none, cast: r.shield };
 }
 
 export function roundPmf(
@@ -303,7 +333,11 @@ export interface SurvivalInput {
   shieldSlots?: number | null;
   /** Monster's save-ability opener: used round 1, then again whenever it recharges. */
   opener?: Opener | null;
-  /** Absorb Elements casts, spent on elemental openers. */
+  /**
+   * Absorb Elements casts. Spent on an elemental opener; if the opener isn't elemental
+   * (or there is none), on elemental attack damage instead, competing with Shield for
+   * the one reaction per round.
+   */
   absorbSlots?: number;
   /** Rounds to simulate. */
   cap?: number;
@@ -320,7 +354,13 @@ export function survival({
   const always = shieldSlots === null;
   const S = always ? 0 : Math.max(0, shieldSlots);
   const base = trunc(roundPmf(routine, always ? ac + 5 : ac, mode, resist, hp, avoidMelee), hp);
-  const split = S ? roundSplit(routine, ac, mode, resist, true, hp, avoidMelee) : null;
+  const variants = new Map<string, { none: Pmf; shield: Pmf; absorb: Pmf }>();
+  const attackRound = (sOk: boolean, aOk: boolean) => {
+    const key = `${sOk}${aOk}`;
+    let v = variants.get(key);
+    if (!v) variants.set(key, (v = roundReaction(routine, ac, mode, resist, sOk, aOk, hp, avoidMelee)));
+    return v;
+  };
   let svPlain: Pmf | null = null;
   let svAbsorb: Pmf | null = null;
   let absorbable = false;
@@ -333,6 +373,8 @@ export function survival({
       : svPlain;
     pAgain = opener.sv.re ? (7 - opener.sv.re) / 6 : 0;
   }
+  // Absorb on attack riders only if it isn't being saved for an elemental opener
+  const absorbOnAttacks = absorbSlots > 0 && !always && !absorbable && hasElemental(routine);
   // state key = shieldLeft * 100 + absorbLeft -> damage-so-far distribution (alive only)
   const start = new Float64Array(hp);
   start[0] = 1;
@@ -358,9 +400,13 @@ export function survival({
       }
       if (pSave < 1) {
         const w = 1 - pSave;
-        if (s && split) {
-          put(key, conv(d, split.noCast, hp), w);
-          put(key - 100, conv(d, split.cast, hp), w);
+        const sOk = s > 0;
+        const aOk = a > 0 && absorbOnAttacks;
+        if (sOk || aOk) {
+          const r = attackRound(sOk, aOk);
+          put(key, conv(d, r.none, hp), w);
+          if (sOk) put(key - 100, conv(d, r.shield, hp), w);
+          if (aOk) put(key - 1, conv(d, r.absorb, hp), w);
         } else put(key, conv(d, base, hp), w);
       }
     }

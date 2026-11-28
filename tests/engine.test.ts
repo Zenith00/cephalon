@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  attackProbs, dicePmf, expectedRoutine, hitPmfs, pmfMean, roundPmf, roundSplit, saveFailProb,
+  attackProbs, dicePmf, expectedRoutine, hitPmfs, pmfMean, roundPmf, roundReaction, roundSplit, saveFailProb,
   survival, addInto, type Attack,
 } from "../src/engine";
 import { PRESETS, compile, fight, prepMonster, schedule, type Build, type MonsterRecord } from "../src/model";
@@ -62,6 +62,31 @@ describe("rounds", () => {
     const every = sum(survival({ routine: r, ac: 16, hp: 60, cap: 15, shieldSlots: null }));
     expect(none).toBeLessThan(two);
     expect(two).toBeLessThan(every);
+  });
+});
+
+describe("one reaction per round (Shield or Absorb Elements)", () => {
+  const rend: Attack = { name: "Rend", toHit: 12, kinds: "m", comps: [
+    { terms: [[1, 10]], flat: 8, type: "slashing" }, { terms: [[2, 4]], flat: 0, type: "fire" }] };
+  const routine = [{ a: rend, n: 3 }];
+  const mass = (p: Float64Array) => p.reduce((a, b) => a + b, 0);
+  const total = (r: { none: Float64Array; shield: Float64Array; absorb: Float64Array }) =>
+    pmfMean(r.none) + pmfMean(r.shield) + pmfMean(r.absorb);
+  it("the three outcomes partition the round", () => {
+    const r = roundReaction(routine, 18, "normal", new Set(), true, true);
+    expect(mass(r.none) + mass(r.shield) + mass(r.absorb)).toBeCloseTo(1, 12);
+    expect(mass(r.absorb)).toBeGreaterThan(0);
+  });
+  it("adding Absorb on top of Shield can only help", () => {
+    expect(total(roundReaction(routine, 18, "normal", new Set(), true, true)))
+      .toBeLessThan(total(roundReaction(routine, 18, "normal", new Set(), true, false)));
+  });
+  it("Absorb alone halves the fire of every hit after it triggers", () => {
+    const r = roundReaction([{ a: rend, n: 1 }], 0, "normal", new Set(), false, true);
+    // only nat 1 misses: every landing hit triggers Absorb, fire part halved
+    expect(mass(r.absorb)).toBeCloseTo(0.95, 12);
+    const plain = pmfMean(roundPmf([{ a: rend, n: 1 }], 0, "normal", new Set()));
+    expect(total(r)).toBeLessThan(plain);
   });
 });
 

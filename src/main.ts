@@ -1,8 +1,9 @@
 import "./styles.css";
 import { drawChart } from "./charts";
 import {
-  AUTO_HIT, addInto, expectedRoutine, pmfMean, roundPmf, roundSplit, routineHitChance,
-  type Attack, type Pmf, type ResistGroup, type RollMode, type Routine, type SaveAbility,
+  AUTO_HIT, RESIST_GROUPS, addInto, expectedRoutine, hasElemental, pmfMean, roundPmf, roundReaction,
+  routineHitChance, type Attack, type Opener, type Pmf, type ResistGroup, type RollMode, type Routine,
+  type SaveAbility,
 } from "./engine";
 import {
   ABILITIES, DAMAGE_TYPES, DEFAULT_PRESETS, PRESETS, buildTags, compile, dmgText, fight, levelFor,
@@ -118,10 +119,10 @@ function editorHtml(b: Build) {
       <label class="field"><span>Shield casts per fight</span><input type="number" min="0" max="9" id="${id}-ss" data-f="shieldSlots" value="${b.shieldSlots}"></label>
     </div>
     <div class="row2">
-      <label class="field"><span>Absorb Elements casts</span><input type="number" min="0" max="9" id="${id}-ae" data-f="absorb" value="${b.absorb}"></label>
-      <label class="field"><span>Attacks that reach you</span><select id="${id}-reach" data-f="reach">
+      <label class="field"><span>Absorb Elements casts</span><input type="number" min="0" max="9" id="${id}-ae" data-f="absorb" value="${b.absorb}"></label>      <label class="field"><span>Attacks that reach you</span><select id="${id}-reach" data-f="reach">
         ${opt("all", "All", b.reach)}${opt("m", "Melee only", b.reach)}${opt("r", "Ranged only (kiting)", b.reach)}</select></label>
     </div>
+    <span class="hint">One reaction per round. Shield is used when it turns a hit into a miss. Absorb Elements is saved for an elemental breath weapon; otherwise it's used on elemental damage from attacks, on the round's last attack while you still have Shield.</span>
     <label class="field"><span>Chance to avoid each melee attack (%)</span>
       <input type="number" min="0" max="100" step="5" id="${id}-avoid" data-f="avoidMelee" value="${b.avoidMelee ?? 0}">
       <span class="hint">Positioning, partial kiting, Mobile, a bodyguard. Applies to melee-only attacks; thrown or ranged attacks still reach you.</span></label>
@@ -255,16 +256,20 @@ function renderMonCard(m: Monster) {
     <div><span class="label">Attack routine</span><ul>${m.rt.length ? lines(m.rt) : "<li>No attack rolls</li>"}</ul></div>
     ${sv ? `<div><span class="label">Save ability</span> ${svText}</div>` : ""}`;
 }
-/** Damage distribution of one attack round (with Shield available if the build has it). */
-function attackRoundPmf(cb: Compiled, routine: Routine, ac: number): Pmf {
+/**
+ * Damage distribution of one attack round, with the build's reaction available
+ * (Shield, or Absorb Elements when it isn't being saved for an elemental breath).
+ */
+function attackRoundPmf(cb: Compiled, routine: Routine, ac: number, opener: Opener | null): Pmf {
   if (!routine.length) return Float64Array.of(1);
   const av = cb.avoidMelee;
   if (cb.shieldSlots === null) return roundPmf(routine, ac + 5, cb.mode, cb.resist, Infinity, av);
-  if (cb.shieldSlots > 0) {
-    const s = roundSplit(routine, ac, cb.mode, cb.resist, true, Infinity, av);
-    return addInto(addInto(null, s.noCast), s.cast);
-  }
-  return roundPmf(routine, ac, cb.mode, cb.resist, Infinity, av);
+  const openerElemental = !!opener && opener.sv.comps.some((c) => RESIST_GROUPS.elem.includes(c.type as never));
+  const sOk = cb.shieldSlots > 0;
+  const aOk = cb.absorb > 0 && !openerElemental && hasElemental(routine);
+  if (!sOk && !aOk) return roundPmf(routine, ac, cb.mode, cb.resist, Infinity, av);
+  const r = roundReaction(routine, ac, cb.mode, cb.resist, sOk, aOk, Infinity, av);
+  return addInto(addInto(addInto(null, r.none), r.shield), r.absorb);
 }
 function renderDuel() {
   const m = duelMonster;
@@ -277,7 +282,7 @@ function renderDuel() {
   const N = standN();
   const res = activeBuilds().map(({ b, cb }) => {
     const f = fight(m, cb, lvl, C);
-    const pmf = attackRoundPmf(cb, f.routine, f.ac);
+    const pmf = attackRoundPmf(cb, f.routine, f.ac, f.opener);
     const hit = f.routine.length ? routineHitChance(f.routine, f.ac, cb.mode, cb.avoidMelee) : NaN;
     return { b, f, pmf, hit, mean: pmfMean(pmf) };
   });

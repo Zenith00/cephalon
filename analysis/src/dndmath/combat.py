@@ -69,6 +69,7 @@ def routine_hit_chance(routine: Routine, ac: float, mode: str = "normal") -> flo
 
 
 PHYSICAL = frozenset({"bludgeoning", "piercing", "slashing"})
+ELEMENTAL = frozenset({"acid", "cold", "fire", "lightning", "thunder"})  # Absorb Elements
 
 
 def _halve(pmf: np.ndarray) -> np.ndarray:
@@ -142,36 +143,75 @@ def round_pmf_split(
     Returns (pmf for rounds where Shield was not cast, pmf for rounds where it
     was); together they sum to 1. Attacks are resolved in listed order.
     """
+    none, shielded, _ = round_pmf_reaction(routine, ac, mode, resist, allow_shield=shield)
+    return none, shielded
+
+
+def has_elemental(routine: Routine) -> bool:
+    return any(t in ELEMENTAL for a, _ in routine for _, t in a.components)
+
+
+def round_pmf_reaction(
+    routine: Routine,
+    ac: int,
+    mode: str = "normal",
+    resist: frozenset = frozenset(),
+    allow_shield: bool = True,
+    allow_absorb: bool = False,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """One round of attacks with ONE reaction, spent greedily as attacks land.
+
+    * Shield first: the first hit that would miss against AC + 5 (never a nat 20)
+      triggers Shield; +5 AC lasts the rest of the round.
+    * Otherwise Absorb Elements on a hit that lands and carries elemental damage; that
+      hit's and every later hit's elemental damage is halved for the rest of the round.
+      While Shield is available the reaction is held for it, so Absorb is only used on
+      the round's last attack (halving a rider is worth far less than blocking a hit).
+
+    Returns sub-distributions (no reaction used, Shield cast, Absorb cast); they sum to 1.
+    """
     q = d20(mode)
     rolls = np.arange(1, 21)
-    states: dict[bool, np.ndarray] = {False: np.array([1.0])}  # shield up? -> pmf
+    absorbed = frozenset(resist | ELEMENTAL)
+    # state: 0 = reaction free, 1 = Shield up, 2 = Absorb Elements up
+    states: dict[int, np.ndarray] = {0: np.array([1.0])}
+    total = sum(n for _, n in routine)
+    k = 0
     for atk, count in routine:
         hit_pmf, crit_pmf = attack_pmfs(atk, resist)
+        elemental = allow_absorb and any(t in ELEMENTAL for _, t in atk.components)
+        a_hit, a_crit = attack_pmfs(atk, absorbed) if allow_absorb else (hit_pmf, crit_pmf)
         for _ in range(count):
-            new: dict[bool, np.ndarray | None] = {False: None, True: None}
-            for up, pmf in states.items():
-                eff = ac + 5 if up else ac
+            k += 1
+            elem = elemental and (not allow_shield or k == total)
+            new: dict[int, np.ndarray] = {}
+
+            def put(st, arr):
+                new[st] = _add(new.get(st), arr)
+
+            for st, pmf in states.items():
+                eff = ac + 5 if st == 1 else ac
                 if atk.to_hit >= AUTO_HIT:  # no attack roll: hits, never crits, Shield can't trigger
-                    p_crit, p_hit, p_block, p_miss = 0.0, 1.0, 0.0, 0.0
+                    p_crit, p_hit, p_block = 0.0, 1.0, 0.0
                 else:
                     p_crit = q[19]
                     mid = (rolls > 1) & (rolls < 20)
                     hits = mid & (rolls + atk.to_hit >= eff)
-                    blockable = (hits & (rolls + atk.to_hit < ac + 5) if (shield and not up)
+                    blockable = (hits & (rolls + atk.to_hit < ac + 5) if (allow_shield and st == 0)
                                  else hits & False)  # fmt: skip
                     p_hit = q[hits & ~blockable].sum()
                     p_block = q[blockable].sum()
-                    p_miss = 1 - p_crit - p_hit - p_block
-                out = p_miss * pmf
-                out = _add(out, p_hit * np.convolve(pmf, hit_pmf))
-                out = _add(out, p_crit * np.convolve(pmf, crit_pmf))
-                new[up] = _add(new[up], out)
+                p_miss = 1 - p_crit - p_hit - p_block
+                hp_, cp_ = (a_hit, a_crit) if st == 2 else (hit_pmf, crit_pmf)
+                landed = _add(p_hit * np.convolve(pmf, hp_ if st != 0 or not elem else a_hit),
+                              p_crit * np.convolve(pmf, cp_ if st != 0 or not elem else a_crit))
+                put(st, p_miss * pmf)
+                put(2 if (st == 0 and elem) else st, landed)
                 if p_block:
-                    new[True] = _add(new[True], p_block * pmf)
-            states = {k: v for k, v in new.items() if v is not None}
-    no_cast = states.get(False, np.zeros(1))
-    cast = states.get(True, np.zeros(1))
-    return no_cast, cast
+                    put(1, p_block * pmf)
+            states = new
+    z = np.zeros(1)
+    return states.get(0, z), states.get(1, z), states.get(2, z)
 
 
 def pmf_mean(pmf: np.ndarray) -> float:
@@ -278,9 +318,6 @@ def survival(
     return np.array(out)
 
 
-ELEMENTAL = frozenset({"acid", "cold", "fire", "lightning", "thunder"})
-
-
 def save_fail_prob(dc: int, bonus: int, adv: bool = False) -> float:
     """P(d20 + bonus < dc); saving throws have no auto-success/fail on 20/1."""
     p = min(1.0, max(0.0, (dc - bonus - 1) / 20))
@@ -311,21 +348,32 @@ def survival_fight(
 
     Round 1 the monster uses `opener` (a SaveAction) if given; later rounds it uses
     it again with its recharge chance (e.g. 1/3 for Recharge 5-6), otherwise its
-    attack routine. Reactions: Absorb Elements on an elemental opener (while slots
-    last; halves acid/cold/fire/lightning/thunder that round), Shield on attack
-    rounds (greedy; None = unlimited).
+    attack routine.
+
+    One reaction per round:
+    * save-ability rounds: Absorb Elements if the ability is elemental (while slots last);
+    * attack rounds: Shield or Absorb Elements, see `round_pmf_reaction`. Absorb is only
+      spent on attack riders when the opener is NOT elemental (otherwise it is saved for
+      the opener), and not at all with unlimited Shield (the reaction is always Shield).
+    `shield_slots=None` means Shield every round (identical to +5 AC).
     """
     unlimited = shield_slots is None
     s_max = 0 if unlimited else shield_slots
     atk_ac = ac + 5 if unlimited else ac
     base, _ = round_pmf(routine, atk_ac, mode=mode, resist=resist)
-    if s_max:
-        no_cast, cast = round_pmf_split(routine, ac, mode, resist=resist)
+    absorbable = False
     if opener is not None:
         sv_plain = save_round_pmf(opener, p_fail, resist)
         absorbable = any(t in ELEMENTAL for _, t in opener.components)
         sv_absorb = save_round_pmf(opener, p_fail, resist | ELEMENTAL) if absorbable else sv_plain
         p_again = (7 - opener.recharge) / 6 if opener.recharge else 0.0
+    absorb_on_attacks = absorb_slots > 0 and not unlimited and not absorbable and has_elemental(routine)
+    variants: dict[tuple[bool, bool], tuple] = {}
+
+    def attack_round(s_ok: bool, a_ok: bool):
+        if (s_ok, a_ok) not in variants:
+            variants[(s_ok, a_ok)] = round_pmf_reaction(routine, ac, mode, resist, s_ok, a_ok)
+        return variants[(s_ok, a_ok)]
 
     def conv(d, p):
         return np.convolve(d, p)[:hp]
@@ -350,9 +398,14 @@ def survival_fight(
                     put((s, a), p_save * conv(d, sv_plain))
             if p_save < 1:
                 w = 1 - p_save
-                if s:
-                    put((s, a), w * conv(d, no_cast))
-                    put((s - 1, a), w * conv(d, cast))
+                s_ok, a_ok = s > 0, a > 0 and absorb_on_attacks
+                if s_ok or a_ok:
+                    none, shielded, absorbed = attack_round(s_ok, a_ok)
+                    put((s, a), w * conv(d, none))
+                    if s_ok:
+                        put((s - 1, a), w * conv(d, shielded))
+                    if a_ok:
+                        put((s, a - 1), w * conv(d, absorbed))
                 else:
                     put((s, a), w * conv(d, base))
         dists = new
