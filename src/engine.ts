@@ -206,22 +206,25 @@ export function hitPmfs(d: Damager, resist: ReadonlySet<string>): [Pmf, Pmf] {
 
 /* ---------------------------------------------------------------- rounds */
 
-export function expectedRoutine(routine: Routine, ac: number, mode: RollMode): number {
+/** Share of this attack that never reaches you: `avoidMelee` applies to melee-only attacks. */
+const reachFactor = (a: Attack, avoidMelee: number) => (a.kinds === "m" ? 1 - avoidMelee : 1);
+
+export function expectedRoutine(routine: Routine, ac: number, mode: RollMode, avoidMelee = 0): number {
   let t = 0;
   for (const { a, n } of routine) {
     const p = attackProbs(a.toHit, ac, mode);
-    t += n * (p.hit * meanDamage(a) + p.crit * meanDamage(a, true));
+    t += n * reachFactor(a, avoidMelee) * (p.hit * meanDamage(a) + p.crit * meanDamage(a, true));
   }
   return t;
 }
 
 /** Attack-count-weighted hit chance (including crits). */
-export function routineHitChance(routine: Routine, ac: number, mode: RollMode): number {
+export function routineHitChance(routine: Routine, ac: number, mode: RollMode, avoidMelee = 0): number {
   let t = 0;
   let n = 0;
   for (const { a, n: c } of routine) {
     const p = attackProbs(a.toHit, ac, mode);
-    t += c * (p.hit + p.crit);
+    t += c * reachFactor(a, avoidMelee) * (p.hit + p.crit);
     n += c;
   }
   return n ? t / n : NaN;
@@ -231,11 +234,12 @@ export function routineHitChance(routine: Routine, ac: number, mode: RollMode): 
  * Damage from one round of `routine`, split by whether Shield was cast.
  * With `shield`, it is cast the first time an attack would hit but would miss
  * against AC + 5; it then lasts the rest of the round. Attacks resolve in order.
+ * `avoidMelee` is the chance each melee-only attack never reaches you.
  * The two sub-distributions sum to 1.
  */
 export function roundSplit(
   routine: Routine, ac: number, mode: RollMode, resist: ReadonlySet<string>,
-  shield: boolean, limit = Infinity,
+  shield: boolean, limit = Infinity, avoidMelee = 0,
 ): { noCast: Pmf; cast: Pmf } {
   const q = d20(mode);
   let states: [Pmf | null, Pmf | null] = [Float64Array.of(1), null]; // [shield down, up]
@@ -248,6 +252,7 @@ export function roundSplit(
         if (!pmf) continue;
         const eff = up ? ac + 5 : ac;
         const auto = a.toHit >= AUTO_HIT;
+        const reach = reachFactor(a, avoidMelee);
         let pHit = auto ? 1 : 0;
         let pBlock = 0;
         if (!auto) {
@@ -257,7 +262,10 @@ export function roundSplit(
             else pHit += q[r];
           }
         }
-        const pCrit = auto ? 0 : q[20];
+        let pCrit = auto ? 0 : q[20];
+        pHit *= reach;
+        pBlock *= reach;
+        pCrit *= reach;
         let o = addInto(null, pmf, 1 - pCrit - pHit - pBlock);
         if (pHit) o = addInto(o, conv(pmf, hitP, limit), pHit);
         o = addInto(o, conv(pmf, critP, limit), pCrit);
@@ -272,8 +280,9 @@ export function roundSplit(
 
 export function roundPmf(
   routine: Routine, ac: number, mode: RollMode, resist: ReadonlySet<string>, limit = Infinity,
+  avoidMelee = 0,
 ): Pmf {
-  return roundSplit(routine, ac, mode, resist, false, limit).noCast;
+  return roundSplit(routine, ac, mode, resist, false, limit, avoidMelee).noCast;
 }
 
 export function savePmf(sv: SaveAbility, pFail: number, resist: ReadonlySet<string>): Pmf {
@@ -298,18 +307,20 @@ export interface SurvivalInput {
   absorbSlots?: number;
   /** Rounds to simulate. */
   cap?: number;
+  /** Chance (0-1) each melee-only attack never reaches you. */
+  avoidMelee?: number;
 }
 
 /** P(still standing after k rounds) for k = 0..cap. */
 export function survival({
   routine, ac, hp, mode = "normal", resist = new Set(), shieldSlots = 0,
-  opener = null, absorbSlots = 0, cap = 10,
+  opener = null, absorbSlots = 0, cap = 10, avoidMelee = 0,
 }: SurvivalInput): Pmf {
   hp = Math.max(1, Math.round(hp));
   const always = shieldSlots === null;
   const S = always ? 0 : Math.max(0, shieldSlots);
-  const base = trunc(roundPmf(routine, always ? ac + 5 : ac, mode, resist, hp), hp);
-  const split = S ? roundSplit(routine, ac, mode, resist, true, hp) : null;
+  const base = trunc(roundPmf(routine, always ? ac + 5 : ac, mode, resist, hp, avoidMelee), hp);
+  const split = S ? roundSplit(routine, ac, mode, resist, true, hp, avoidMelee) : null;
   let svPlain: Pmf | null = null;
   let svAbsorb: Pmf | null = null;
   let absorbable = false;

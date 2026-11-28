@@ -122,6 +122,9 @@ function editorHtml(b: Build) {
       <label class="field"><span>Attacks that reach you</span><select id="${id}-reach" data-f="reach">
         ${opt("all", "All", b.reach)}${opt("m", "Melee only", b.reach)}${opt("r", "Ranged only (kiting)", b.reach)}</select></label>
     </div>
+    <label class="field"><span>Chance to avoid each melee attack (%)</span>
+      <input type="number" min="0" max="100" step="5" id="${id}-avoid" data-f="avoidMelee" value="${b.avoidMelee ?? 0}">
+      <span class="hint">Positioning, partial kiting, Mobile, a bodyguard. Applies to melee-only attacks; thrown or ranged attacks still reach you.</span></label>
     <div class="add-row">
       <button class="btn" type="button" data-act="dup" ${builds.length >= MAX_BUILDS ? "disabled" : ""}>Duplicate</button>
       <button class="btn" type="button" data-act="del">Remove</button>
@@ -182,7 +185,7 @@ $("#builds").addEventListener("input", (e) => {
     if ((el as HTMLInputElement).checked) set.add(sub); else set.delete(sub);
     (b as unknown as Record<string, string[]>)[k] = [...set];
   } else {
-    const numeric = ["hd", "hpPerLevel", "advFrom", "shieldSlots", "absorb"].includes(k);
+    const numeric = ["hd", "hpPerLevel", "advFrom", "shieldSlots", "absorb", "avoidMelee"].includes(k);
     (b as unknown as Record<string, unknown>)[k] = numeric ? +el.value || 0 : el.value;
   }
   save();
@@ -255,12 +258,13 @@ function renderMonCard(m: Monster) {
 /** Damage distribution of one attack round (with Shield available if the build has it). */
 function attackRoundPmf(cb: Compiled, routine: Routine, ac: number): Pmf {
   if (!routine.length) return Float64Array.of(1);
-  if (cb.shieldSlots === null) return roundPmf(routine, ac + 5, cb.mode, cb.resist);
+  const av = cb.avoidMelee;
+  if (cb.shieldSlots === null) return roundPmf(routine, ac + 5, cb.mode, cb.resist, Infinity, av);
   if (cb.shieldSlots > 0) {
-    const s = roundSplit(routine, ac, cb.mode, cb.resist, true);
+    const s = roundSplit(routine, ac, cb.mode, cb.resist, true, Infinity, av);
     return addInto(addInto(null, s.noCast), s.cast);
   }
-  return roundPmf(routine, ac, cb.mode, cb.resist);
+  return roundPmf(routine, ac, cb.mode, cb.resist, Infinity, av);
 }
 function renderDuel() {
   const m = duelMonster;
@@ -274,7 +278,7 @@ function renderDuel() {
   const res = activeBuilds().map(({ b, cb }) => {
     const f = fight(m, cb, lvl, C);
     const pmf = attackRoundPmf(cb, f.routine, f.ac);
-    const hit = f.routine.length ? routineHitChance(f.routine, f.ac, cb.mode) : NaN;
+    const hit = f.routine.length ? routineHitChance(f.routine, f.ac, cb.mode, cb.avoidMelee) : NaN;
     return { b, f, pmf, hit, mean: pmfMean(pmf) };
   });
   if (!res.length) {

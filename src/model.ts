@@ -70,6 +70,8 @@ export interface Build {
   shieldSlots: number;
   absorb: number;
   reach: Reach;
+  /** % chance each melee-only attack never reaches you (positioning, kiting, Mobile...). */
+  avoidMelee: number;
 }
 export type BuildSpec = Omit<Build, "id" | "slot" | "on" | "open">;
 
@@ -78,7 +80,7 @@ const BARB = { str: "3; 4:4; 16:5", dex: "2", con: "3; 8:4; 12:5; 20:7", int: "-
 const BARB_AC = "15; 8:16; 12:17; 20:19"; // Unarmored Defense: 10 + Dex 2 + Con
 const DEFAULTS: BuildSpec = {
   name: "Build", hd: 8, hpPerLevel: 0, ac: "15", abil: { str: "0", dex: "0", con: "0", int: "0", wis: "0", cha: "0" },
-  prof: [], adv: [], advFrom: 1, resist: [], mode: "normal", shield: "none", shieldSlots: 2, absorb: 0, reach: "all",
+  prof: [], adv: [], advFrom: 1, resist: [], mode: "normal", shield: "none", shieldSlots: 2, absorb: 0, reach: "all", avoidMelee: 0,
 };
 const spec = (s: Partial<BuildSpec>): BuildSpec => ({ ...DEFAULTS, ...s, abil: { ...DEFAULTS.abil, ...(s.abil ?? {}) } });
 
@@ -119,6 +121,7 @@ export interface Compiled {
   resist: Set<string>;
   shieldSlots: number | null;
   absorb: number;
+  avoidMelee: number; // 0-1
   hp(lvl: number): number;
   ac(lvl: number): number;
   saveBonus(ab: string, lvl: number): number;
@@ -136,6 +139,7 @@ export function compile(b: Build): Compiled {
     resist: new Set(b.resist.flatMap((g) => RESIST_GROUPS[g] ?? [])),
     shieldSlots: b.shield === "none" ? 0 : b.shield === "always" ? null : Math.max(0, +b.shieldSlots || 0),
     absorb: Math.max(0, +b.absorb || 0),
+    avoidMelee: Math.min(1, Math.max(0, (+b.avoidMelee || 0) / 100)),
     hp(lvl) {
       const con = mods.con(lvl);
       return Math.max(1, Math.round(hd + con + (lvl - 1) * (hd / 2 + 1 + con) + (+b.hpPerLevel || 0) * lvl));
@@ -161,6 +165,7 @@ export function buildTags(b: Build): string[] {
   if (+b.absorb) t.push(`Absorb ×${b.absorb}`);
   if (b.reach === "m") t.push("melee attacks only");
   if (b.reach === "r") t.push("ranged attacks only");
+  if (+b.avoidMelee > 0 && b.reach !== "r") t.push(`avoids ${Math.min(100, +b.avoidMelee)}% of melee attacks`);
   if (b.adv.length) t.push(`Adv on ${b.adv.join("/").toUpperCase()} saves`);
   return t;
 }
@@ -180,7 +185,7 @@ export function chooseOpener(m: Monster, cb: Compiled, lvl: number, ac: number, 
   const dc = sv.dc || Math.floor(10 + (m.cr || 0) / 2);
   const pFail = sv.auto ? 1 : saveFailProb(dc, cb.saveBonus(sv.ab, lvl), cb.saveAdv(sv.ab, lvl));
   const expected = meanDamage(sv) * (pFail + (1 - pFail) * (sv.half ? 0.5 : 0));
-  if (sv.re || sv.lim || expected >= expectedRoutine(routine, ac, cb.mode)) return { sv, pFail };
+  if (sv.re || sv.lim || expected >= expectedRoutine(routine, ac, cb.mode, cb.avoidMelee)) return { sv, pFail };
   return null;
 }
 
@@ -199,7 +204,7 @@ export function fight(m: Monster, cb: Compiled, lvl: number, cap: number): Fight
   const opener = chooseOpener(m, cb, lvl, ac, routine);
   const stand = survival({
     routine, ac, hp, mode: cb.mode, resist: cb.resist, shieldSlots: cb.shieldSlots,
-    opener, absorbSlots: cb.absorb, cap,
+    opener, absorbSlots: cb.absorb, cap, avoidMelee: cb.avoidMelee,
   });
   return { hp, ac, routine, opener, stand, rounds: expectedRounds(stand, cap) };
 }

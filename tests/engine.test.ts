@@ -65,6 +65,29 @@ describe("rounds", () => {
   });
 });
 
+describe("avoiding melee attacks", () => {
+  const melee = atk(7, "2d6+4");
+  const either: Attack = { ...atk(7, "1d6+4"), kinds: "mr" };
+  it("scales melee-only damage and leaves melee-or-ranged attacks alone", () => {
+    const r = [{ a: melee, n: 2 }, { a: either, n: 1 }];
+    const full = expectedRoutine([{ a: melee, n: 2 }], 16, "normal");
+    const other = expectedRoutine([{ a: either, n: 1 }], 16, "normal");
+    expect(pmfMean(roundPmf(r, 16, "normal", new Set(), Infinity, 0.3))).toBeCloseTo(0.7 * full + other, 10);
+    expect(expectedRoutine(r, 16, "normal", 0.3)).toBeCloseTo(0.7 * full + other, 10);
+  });
+  it("100% avoidance of a melee-only routine means you never drop", () => {
+    const s = survival({ routine: [{ a: melee, n: 3 }], ac: 10, hp: 5, avoidMelee: 1, cap: 5 });
+    expect([...s]).toEqual([1, 1, 1, 1, 1, 1]);
+  });
+  it("still works with limited Shield", () => {
+    const r = [{ a: melee, n: 3 }];
+    const sum = (p: Float64Array) => p.reduce((a, b) => a + b, 0);
+    const a = sum(survival({ routine: r, ac: 16, hp: 60, cap: 15, shieldSlots: 2 }));
+    const b = sum(survival({ routine: r, ac: 16, hp: 60, cap: 15, shieldSlots: 2, avoidMelee: 0.5 }));
+    expect(b).toBeGreaterThan(a);
+  });
+});
+
 describe("level schedules", () => {
   it("parses 'base; level:value'", () => {
     const f = schedule("15; 8:16; 12:17");
