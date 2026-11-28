@@ -11,6 +11,9 @@ uv run dndmath ac                    # AC / Shield / HP analysis -> output/ac/
 uv run dndmath ac --hp-ac 15,19 --shield-slots 3 --roll adv
 uv run dndmath ac --bands "0-4,5-10,11-16,17-30" --sources XMM
 uv run dndmath export                # monsters.csv + attacks.csv -> output/export/
+uv run dndmath builds                # build survivability comparison -> output/builds/
+uv run dndmath damage-types          # Rage vs Absorb Elements vs Shield -> output/damage-types/
+uv run dndmath web-data              # ../public/data/monsters.json + ../tests/fixtures (the website)
 uv run dndmath <analysis> --help
 uv run pytest
 ```
