@@ -94,7 +94,7 @@ export const PRESETS: Record<string, { label: string; blurb: string; spec: Build
   barbReckless: { label: "Barbarian (Rage + Reckless)", blurb: "Monsters attack you with Advantage", spec: spec({ name: "Barbarian (Rage + Reckless)", hd: 12, ac: BARB_AC, abil: BARB, prof: ["str", "con"], adv: ["dex"], advFrom: 2, resist: ["phys"], mode: "adv" }) },
   barbAC100: { label: "Barbarian AC 100 (Reckless)", blurb: "Only natural 20s hit, and they crit", spec: spec({ name: "Barbarian AC 100 (Reckless)", hd: 12, ac: "100", abil: BARB, prof: ["str", "con"], adv: ["dex"], advFrom: 2, resist: ["phys"], mode: "adv" }) },
   fighter: { label: "Fighter (plate + shield)", blurb: "AC 18, plate from level 5 (AC 20)", spec: spec({ name: "Fighter (plate + shield)", hd: 10, ac: "18; 5:20", abil: { str: "3; 4:4; 8:5", dex: "0", con: "2; 6:3; 12:4", int: "0", wis: "1", cha: "0" }, prof: ["str", "con"] }) },
-  clericDodge: { label: "Cleric AC 24, Dodging", blurb: "Plate + shield + 4 from items, takes the Dodge action", spec: spec({ name: "Cleric AC 24, Dodging", hd: 8, ac: "24", abil: { str: "2", dex: "0", con: "2; 8:3", int: "-1", wis: "3; 4:4; 8:5", cha: "0" }, prof: ["wis", "cha"], adv: ["dex"], mode: "dis" }) },
+  clericDodge: { label: "Cleric AC 24, Dodging", blurb: "Plate + shield + 4 from items, takes the Dodge action", spec: spec({ name: "Cleric AC 24, Dodging", hd: 8, ac: "24", abil: { str: "-1", dex: "2", con: "2", int: "1", wis: "4", cha: "-1" }, prof: ["wis", "cha"], adv: ["dex"], mode: "dis" }) },
 };
 export const DEFAULT_PRESETS = ["wizardShield", "armoredFull", "barbRage", "fighter"];
 

@@ -87,9 +87,9 @@ def DANGER_SENSE(lvl):
     return frozenset({"dex"}) if lvl >= 2 else frozenset()
 
 
-# Cleric: Str 14 / Dex 10 / Con 14 (16 at 8) / Int 8 / Wis 17 (18 at 4, 20 at 8) / Cha 10.
-CLERIC = {"str": c({1: 2}), "dex": c({1: 0}), "con": c({1: 2, 8: 3}),
-          "int": c({1: -1}), "wis": c({1: 3, 4: 4, 8: 5}), "cha": c({1: 0})}  # fmt: skip
+# Cleric: Str -1 / Dex +2 / Con +2 / Int +1 / Wis +4 / Cha -1 at every level.
+CLERIC = {"str": c({1: -1}), "dex": c({1: 2}), "con": c({1: 2}),
+          "int": c({1: 1}), "wis": c({1: 4}), "cha": c({1: -1})}  # fmt: skip
 
 
 def DODGE_SAVES(lvl):
